@@ -13,7 +13,7 @@ While running an older version of Windows might seem to be an oversight, it is a
 ## 3.1.3	OT Network<br>
 Finally, in the OT Network, we placed a Modbus TCP Server to act as a PLC (Programmable Logic Controller). This device’s functionality will be simulated by a Python script called PyModbus running on a Kubuntu Linux host. PyModbus is able to simulate the Modbus protocol stack and supports both client and server functionality [8]. While we would have preferred to set up and connect a real PLC to our network, the simulated version will do simply fine, and adds the benefit of making our test network more accessible for those who may wish to recreate it.<br>
 During the penetration test, our goal was to compromise the network down to the OT level, where we would be able to read and write register values to the simulated Modbus PLC. If we were to do this in a real world IACS plant environment, whatever physical process the PLCs were controlling (e.g., gas flow valves, nuclear centrifuges) would be completely under our control.<br>
-## 3.2	CREATING THE ORIGINAL VIRTUAL NETWORK<br>
+# 3.2	CREATING THE ORIGINAL VIRTUAL NETWORK<br>
 Our simulated network environment was built in VMware Workstation 16 Pro, which allowed us to create virtual networks completely segmented from one another. For the purposes of the initial test network, we created three of these virtual networks: one public, one for IT, and one for OT. Our final and improved design makes use of five networks (adding an IDMZ and Bridge Network), which will be discussed more in Section 3.7 (Improved Network Design).<br>
 ## 3.2.1	Simulated Public Network<br>
 The simulated Public Network was created using a NAT (Network Address Translation) virtual adapter in VMware. By doing this, the network has access to the public internet via VMware’s NAT routing capabilities (guest OSes may communicate with and use the host machine’s network connection). We chose a Private Class C network range for this subnet (192.168.50.0/24), as we did not require a great many addresses. This also kept the networking simple and easy to follow, as all our subnets were /24 Class C Private networks in this design.<br>
@@ -24,7 +24,7 @@ In the IT segment, the Business Workstation was assigned the 10.10.10.200 IP add
 Since our pfSense firewall had two NICs (Network Interface Cards), one residing in the Public Network and one in the IT Network, it acted as the gateway for our workstation machines and allowed them to access the internet.<br>
 ## 3.2.3	Installing and Configuring Systems<br>
 To simplify the process of creating and configuring all systems for both the original and the improved virtual networks, we created a configuration document. This document provides step-by-step instructions for creating the networks in VMware, as well as for installing and setting up all guest machines. It also provides links to where we downloaded our virtual machine images. The document is appended to this report (see Appendix).<br>
-## 3.3	PENETRATION TEST<br>
+# 3.3	PENETRATION TEST<br>
 To identify problems and vulnerabilities with our network, we first need to try and hack into it. Penetration testing is the most common method used in the industry to create an attack scenario, break into systems when it is convenient and in a controlled environment, and then report findings and harden the systems based on them.<br>
 A quick attempt to access the devices inside the network shows that, since NAT (Network Address Translation) and a firewall are used, none of the devices can be directly connected to and scanned for. So, to access the inside network, we must find another way. We will follow Lockheed Martin’s Cyber Kill Chain [2] to plan and execute the attack.<br>
 ### 3.3.1	Reconnaissance (Phase 1)<br>
@@ -40,10 +40,10 @@ The plan for the website is for it to be a Bank website impersonation, telling t
 You can download the website we made and run it with:<br>
 <br>
  
-Figure 6 Phishing Website<br>
+_Figure 6 Phishing Website_<br>
 Now that the website is up, there are tons of ways to deliver the link to the victim. Buying domains nowadays is quite easy and cheap. And IANA (Internet Assigned Numbers Authority) has recently started to add support for other languages and characters as possible TLDs (Top Level Domains) and domain addresses.<br>
  
-Figure 7 TD Bank Phishing Domain Name<br>
+_Figure 7 TD Bank Phishing Domain Name_<br>
 At the time of writing, you can purchase the tdbänk.com domain for just 10 euros for the first year. This would be a perfect phishing domain for an unsuspecting employee who is under pressure receiving an email about an urgent bank problem or a new bonus that they only have a few hours to redeem.<br>
 The next step was to set up our listener to find out when our bait is taken and continue from there:<br>
  
