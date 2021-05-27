@@ -7,7 +7,7 @@ From the beginning, we tried to be cognizant of the potential challenges we woul
 Our project encompassed creating a simple simulated IACS (Industrial Automated Control System) network for the purpose of demonstrating control system vulnerabilities. We conducted a risk assessment following ISA/IEC 62443 guidelines, hardened devices, and redesigned zones and conduits to improve the security of the network. We also added security appliances to the redesigned network, including firewalls, a SIEM (Security Information and Event Management) system, and a honeypot. Our deliverables include a live demo, this formal technical report, and a presentation containing our project outcomes and findings.<br>
 1.3	ORIGINAL NETWORK DESIGN<br>
 The original network design we decided on was inspired by Pascal Ackerman’s IACS (Industrial Automated Control System) in his book titled Industrial Cybersecurity) [1]. We took the basic layout of the network, which consists of three zones (Public Network, Business Network, and ICS Network) and simplified it by removing redundant equipment. Part of our goal here was to reduce the network to something we could each feasibly run on our home systems. We chose to build our virtual network using VMware Workstation, and the resulting network (below) consumed approximately 8 GB of RAM with everything up and running.<br>
- 
+![Original IACS Network Design](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/firstnet.png)
 Figure 1 Original IACS Network Design<br>
 This network represents the core components found in a traditional control system environment. We have our OT (Operational Technology) network, our IT (Information Technology) network, and we have the Public Internet. Our plant devices all reside behind a firewall, whose default configuration is to block outside traffic from entering the network, while allowing both our Business and Engineering Workstations to access the Internet. The simulated Modbus TCP Server represents our plant’s physical process control.<br><br>
 1.4	PENETRATION TEST<br>
@@ -33,7 +33,7 @@ Our new zones included the Enterprise Zone, the Industrial Zone, the IDMZ (Indus
 Foundational Requirements (FRs) are outlined in the ISA/IEC 62443 specifications and exist in 7 categories defined as FR1 through FR7. In summary, these FRs deal with topics such as user identification, access control and limiting, system and data confidentiality and integrity, data flow restrictions, timely event response, and resource availability. We covered in detail how each of these FRs are met in our improved network design in the details section of this report. A brief outline of what steps we took to achieve these FRs can be found in the Countermeasures section below.<br>
 1.5.4	Target Security Levels<br>
 Target Security Levels (SL-Ts) range from 1 through 4. Security Levels are defined based on ease of violation and probable threat actor (Figure 2). We assigned SL-T values to each of our three zones based on their capabilities and assessed security requirements.
- 
+![Security Levels](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/security_levels.png)
 Figure 2 Security Levels [3]<br>
 For the Enterprise Network, we assigned SL1 with the goal of improving to SL2, as this zone could accept a fair amount of risk.
 The Industrial Zone was our main focus in this network, so our goal for it was SL2, with the expectation of moving to SL3 in the near future.
@@ -48,7 +48,7 @@ Another pfSense firewall was also added to our network to divide the Industrial 
 In our improved network design, we built upon the original by adding better zone segmentation and hardware countermeasures (Figure 3). For zones, we took cues from our assessment and set up an IDMZ (Industrial Demilitarized Zone) to separate the Enterprise and Industrial zones. We also added a Bridge Network to connect the two pfSense firewalls in the network.<br>
 By using this design, we were able to set granular controls over zone communication. For example, communication to the Industrial Zone was now blocked by default, but we still allowed Industrial devices to report back to certain IDMZ devices (Domain Controller & Security Onion). This was possible because we used stateful firewalls, which track outgoing connection requests and allow matching reply traffic back in.
 In general, our firewall rulesets were tightened as well. We now made use of a ‘deny by default’ policy, which meant that unless a type of traffic was explicitly allowed in our firewall ruleset, it was blocked.<br>
- 
+![Improved Network Design](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/iacsnet_nosl.png)
 Figure 3 Improved Network Design<br>
 We upgraded our Windows 7 workstations to Windows 10 and joined them to a domain, with many security settings now managed by Group Policy.
 Also present in our new design were the countermeasures outlined in our network assessment. A Windows Server 2019 Domain Controller was installed, as well as a Security Onion SIEM (Security Information and Event Management) system and a honeypot (Conpot). These devices not only increased our security capabilities, but also gave us a detailed view of what was going on in our network.<br>
