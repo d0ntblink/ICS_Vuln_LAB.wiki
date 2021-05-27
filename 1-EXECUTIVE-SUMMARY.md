@@ -1,4 +1,4 @@
-1.1	ABOUT
+1.1	ABOUT<br>
 This document is a report concerning our culminating INCS (Industrial Network Cybersecurity) project at BCIT (British Columbia Institute of Technology). In short, our project goal was to create, assess, test, secure, and reassess an IACS (Industrial Automated Control System) network. We have drawn on networking, system administration, cybersecurity, industrial control, and other skills learned throughout the INCS program.<br>
 Our project timeline spanned April 26th, 2021, through May 27th, 2021. On May 25th, we showcased our work at the BCIT Campus INCS lab, and on May 27th we gave a PowerPoint presentation via Zoom, which included a Q&A period.<br>
 To keep on track, we first created a proposal document which was submitted on May 6th. This proposal outlined how our team planned to approach the project and included a WBS (Work Breakdown Structure) and Project Schedule Network Diagram. At this time, we also assigned tasks to team members based on individual strengths and preferences.<br>
