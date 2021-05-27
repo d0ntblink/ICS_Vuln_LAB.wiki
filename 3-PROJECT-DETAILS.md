@@ -77,12 +77,11 @@ But before that, we enabled the RDP services on the victim’s machine, so it ac
 For RDP connection, we also needed a username and a corresponding password. So, we used the Meterpreter ‘hashdump’ command to grab the NLTM hashes of Windows password. We saved the hashes to we could crack them later using software such as Hashcat, John the Ripper, or Mimkatz.<br>
 To get the password hashes, you go back to the Meterpreter session and type:<br>
 
-<br>
-_Figure 11 NTLM Hashes_<br>
+<br>_Figure 11 NTLM Hashes_<br>
 Copy and paste the hashes into a hashdump.txt file and open a new terminal to run Hashcat with:<br>
  
-<br>
-_Figure 12 Hashcat at Work_<br>
+
+<br>_Figure 12 Hashcat at Work_<br>
 We cracked it: the password for IEUser is “Passw0rd!”.<br>
 After that we moved on to the next step and tried to figure out how to modify the firewall rules. All the routers or firewalls have a local administration webpage that you can access from a local network. Even if our Kali machine is not technically on the inside network, since we have a compromised a machine inside with full access, we can try and tunnel to the webpage.<br>
 First, we tested our hypothesis by scanning the ports on the gateway, and since we were already there, we scanned the whole network.
