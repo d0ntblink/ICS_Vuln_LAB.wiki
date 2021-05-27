@@ -32,7 +32,7 @@ Our new zones included the Enterprise Zone, the Industrial Zone, the IDMZ (Indus
 1.5.3	Foundational Requirements<br>
 Foundational Requirements (FRs) are outlined in the ISA/IEC 62443 specifications and exist in 7 categories defined as FR1 through FR7. In summary, these FRs deal with topics such as user identification, access control and limiting, system and data confidentiality and integrity, data flow restrictions, timely event response, and resource availability. We covered in detail how each of these FRs are met in our improved network design in the details section of this report. A brief outline of what steps we took to achieve these FRs can be found in the Countermeasures section below.<br>
 1.5.4	Target Security Levels<br>
-Target Security Levels (SL-Ts) range from 1 through 4. Security Levels are defined based on ease of violation and probable threat actor (Figure 2). We assigned SL-T values to each of our three zones based on their capabilities and assessed security requirements.
+Target Security Levels (SL-Ts) range from 1 through 4. Security Levels are defined based on ease of violation and probable threat actor (Figure 2). We assigned SL-T values to each of our three zones based on their capabilities and assessed security requirements.<br>
 ![Security Levels](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/security_levels.png)
 Figure 2 Security Levels [3]<br>
 For the Enterprise Network, we assigned SL1 with the goal of improving to SL2, as this zone could accept a fair amount of risk.
