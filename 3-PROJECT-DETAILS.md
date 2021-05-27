@@ -312,7 +312,7 @@ After the installation of all the dependencies, the virtualenv command was used 
 <br>Then, activate the created environment.<br>
 `$ source conpot/bin/activate`
 <br>Upgrade Basic Tools and Install Conpot from PyPI<br>
-'''
+```
 $ pip3 install --upgrade pip
 $ pip3 install --upgrade setuptools
 $ pip3 install cffi
