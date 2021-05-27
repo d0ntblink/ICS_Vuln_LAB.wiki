@@ -135,8 +135,8 @@ _Figure 21 Attack Summary Diagram_<br>
 2. Victim downloaded and executed the payload.
 3. We used the compromised host to tunnel HTTPS traffic through it to our machine and access the firewall local configuration page to enable SSH and RDP.
 4. We used RDP to remotely modify the PLC program.
-## 3.4	NETWORK ASSESSMENT<br>
-### 3.4.1	Risk Management<br>
+# 3.4	NETWORK ASSESSMENT<br>
+## 3.4.1	Risk Management<br>
 Cybersecurity risk assessments establish the foundation required for IACS system design [3]. The output of this standard is a Zone and Conduit model and associated Risk Assessments and Target Security Levels (Figure 22). These are then documented and are used as the first step in improving IACS security.<br>
 For this section, we used ISA/IEC 62443-3-2 and ISA/IEC 62443-3-3 standards to design our improved network with specified Zones and Conduits (Figure 22).<br>
  
