@@ -10,13 +10,14 @@ _Table 1 Original Network Machine Configurations_<br>
 | Eng-Wkstn | IE11.Win7.VMWare2 | 2 GB | 40 GB | IT Net10.10.10.201/24 | OT Net172.16.0.20/24 |
 | Modbus-Server | kubuntu-20.04.2.0-desktop-amd642 | 2 GB | 20 GB	OT | Net172.16.0.101/24	| - |
 
-_Table 2 Original Network Addressing Scheme_
+_Table 2 Original Network Addressing Scheme_<br>
 
-Addressing Scheme – Original
-Virtual Network	Network Address	Subnet Mask	Default Gateway + DNS
-Public	192.168.50.0	255.255.255.0	192.168.50.1
-IT Net	10.10.10.0	255.255.255.0	10.10.10.2
-OT Net	172.16.0.0	255.255.255.0	-
+**Addressing Scheme – Original **
+| Virtual Network | Network Address | Subnet Mask | Default Gateway + DNS |
+| --------------- | --------------- | --------------- | --------------- |
+| Public | 192.168.50.0 | 255.255.255.0 | 192.168.50.1 |
+| IT Net | 10.10.10.0 | 255.255.255.0 | 10.10.10.2 |
+| OT Net | 172.16.0.0 | 255.255.255.0 | - |
  
 IMPROVED NETWORK CONFIG TABLES
 Table 3 Improved Network Machine Configurations
