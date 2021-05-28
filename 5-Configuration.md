@@ -12,7 +12,7 @@ _Table 1 Original Network Machine Configurations_<br>
 
 _Table 2 Original Network Addressing Scheme_<br>
 
-**Addressing Scheme – Original **
+**Addressing Scheme – Original**
 | Virtual Network | Network Address | Subnet Mask | Default Gateway + DNS |
 | --------------- | --------------- | --------------- | --------------- |
 | Public | 192.168.50.0 | 255.255.255.0 | 192.168.50.1 |
