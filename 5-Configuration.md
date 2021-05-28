@@ -1,33 +1,17 @@
 # CONFIG TABLES
-ORIGINAL NETWORK CONFIG TABLES
-Table 1 Original Network Machine Configurations
-Machine	Image	CPUs	RAM	HDD	NIC 1	NIC 2
-Kali-Linux	kali-linux-2021.1-vmware-amd64
-4	2 GB	80 GB	Public
-192.168.50.50
-/24	-
-GW-FW	pfSense-CE-2.5.1-RELEASE-amd64
-2	512 MB	20 GB	Public
-192.168.50.10
-/24	IT Net
-10.10.10.2
-/24
-Main-Wkstn	IE11.Win7.VMWare
-Microsoft Office Standard 2007
-2	2 GB	40 GB	IT Net
-10.10.10.200
-/24	-
-Eng-Wkstn	IE11.Win7.VMWare
-2	2 GB	40 GB	IT Net
-10.10.10.201
-/24	OT Net
-172.16.0.20
-/24
-Modbus-Server	kubuntu-20.04.2.0-desktop-amd64
-2	2 GB	20 GB	OT Net
-172.16.0.101
-/24	-
-Table 2 Original Network Addressing Scheme
+## ORIGINAL NETWORK CONFIG TABLES
+_Table 1 Original Network Machine Configurations_<br>
+
+| Machine | Image | CPUs | RAM | HDD | NIC 1 | NIC 2 |
+| --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- |
+| Kali-Linux | kali-linux-2021.1-vmware-amd64 | 4 | 2 GB | 80 GB | Public 192.168.50.50/24 | - |
+| GW-FW | pfSense-CE-2.5.1-RELEASE-amd64 | 2 | 512 MB | 20 GB | Public 192.168.50.10/24 | IT Net10.10.10.2/24 |
+Main-Wkstn | IE11.Win7.VMWareMicrosoft Office Standard 20072 | 2 GB | 40 GB | IT Net10.10.10.200/24 | - |
+Eng-Wkstn | IE11.Win7.VMWare2 | 2 GB | 40 GB | IT Net10.10.10.201/24 | OT Net172.16.0.20/24 |
+Modbus-Server | kubuntu-20.04.2.0-desktop-amd642 | 2 GB | 20 GB	OT | Net172.16.0.101/24	| - |
+
+_Table 2 Original Network Addressing Scheme_
+
 Addressing Scheme – Original
 Virtual Network	Network Address	Subnet Mask	Default Gateway + DNS
 Public	192.168.50.0	255.255.255.0	192.168.50.1
