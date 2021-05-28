@@ -1,3 +1,8 @@
 # BUILDING AND SECURING AN IACS NETWORK
 ![Logo](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/whiptail.png)
-## Prepared by Gary K, Michael K, and Mink J 
+## Prepared by Gary K, Michael K, and Mink J
+# 1.1	ABOUT<br>
+This document is a report concerning our culminating INCS (Industrial Network Cybersecurity) project at BCIT (British Columbia Institute of Technology). In short, our project goal was to create, assess, test, secure, and reassess an IACS (Industrial Automated Control System) network. We have drawn on networking, system administration, cybersecurity, industrial control, and other skills learned throughout the INCS program.<br>
+Our project timeline spanned April 26th, 2021, through May 27th, 2021. On May 25th, we showcased our work at the BCIT Campus INCS lab, and on May 27th we gave a PowerPoint presentation via Zoom, which included a Q&A period.<br>
+To keep on track, we first created a proposal document which was submitted on May 6th. This proposal outlined how our team planned to approach the project and included a WBS (Work Breakdown Structure) and Project Schedule Network Diagram. At this time, we also assigned tasks to team members based on individual strengths and preferences.<br>
+From the beginning, we tried to be cognizant of the potential challenges we would face. The first of these stemmed from working remotely, due to COVID-19 restrictions. Because of this, we knew we would have to keep our simulated IACS networks well-managed and within the resource confines of our personal computers (mainly with regard to system memory). We decided that we would tackle the collaborative remote work by using text and voice communication applications such as Discord, and document editing tools such as Google Docs and Microsoft Word.<br><br>
