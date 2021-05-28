@@ -18,8 +18,8 @@ _Table 2 Original Network Addressing Scheme_<br>
 | Public | 192.168.50.0 | 255.255.255.0 | 192.168.50.1 |
 | IT Net | 10.10.10.0 | 255.255.255.0 | 10.10.10.2 |
 | OT Net | 172.16.0.0 | 255.255.255.0 | - |
- 
-IMPROVED NETWORK CONFIG TABLES
+
+## IMPROVED NETWORK CONFIG TABLES
 Table 3 Improved Network Machine Configurations
 Machine	Image	CPUs	RAM	HDD	NIC 1	NIC 2	NIC 3	NIC 4
 Kali-Linux	kali-linux-2021.1-vmware-amd64
