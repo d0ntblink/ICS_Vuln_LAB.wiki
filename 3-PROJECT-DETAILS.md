@@ -1,8 +1,8 @@
 # 3.1	ORIGINAL NETWORK DESIGN<br>
 Our first IACS (Industrial Automated Control System) network design (Figure 4) was inspired by the test network Pascal Ackerman built (Figure 5) in Chapter 3 of his book Industrial Cybersecurity [1].<br>
- 
+![Original IACS Network Design](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/firstnet.png)<br>
 _Figure 4 Original IACS Network Design_<br>
- 
+![Pascal Ackerman's Virtual Test Network](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/ackerman_design.png)<br>
 _Figure 5 Pascal Ackerman's Virtual Test Network_<br>
 We decided to keep the three zones present in Ackerman’s design, which includes a Public Network, an IT (Information Technology) / Business Network, and an OT (Operational Technology) / ICS (Industrial Control System) Network. By simplifying the design and cutting down on the number of machines required, our virtual network was easier to set up and run on a single host computer while still maintaining core functionality.<br><br>
 ## 3.1.1	Public Network<br>
