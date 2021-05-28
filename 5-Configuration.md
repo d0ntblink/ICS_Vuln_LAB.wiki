@@ -37,13 +37,14 @@ _Table 3 Improved Network Machine Configurations_
 
 _Table 4 Improved Network Addressing Scheme_
 
-Network Addressing Scheme – Improved
-Virtual Network	Network Address	Subnet Mask	Default Gateway	DNS
-Public	192.168.50.0	255.255.255.0	192.168.50.1	192.168.50.1
-IT Net	10.10.10.0	255.255.255.0	10.10.10.2	10.10.20.252
-Bridge Net	10.11.11.0	255.255.255.248	10.11.11.2	10.10.20.252
-IDMZ	10.10.20.0	255.255.255.0	10.10.20.2	10.10.20.252
-OT Net	172.16.0.0	255.255.255.0	172.16.0.2	10.10.20.252
+**Network Addressing Scheme – Improved**
+| Virtual Network | Network Address | Subnet Mask | Default Gateway | DNS |
+| --------------- | --------------- | --------------- | --------------- | --------------- |
+| Public | 192.168.50.0 | 255.255.255.0 | 192.168.50.1 | 192.168.50.1 |
+| IT Net | 10.10.10.0 | 255.255.255.0 | 10.10.10.2 | 10.10.20.252 |
+| Bridge Net | 10.11.11.0 | 255.255.255.248 | 10.11.11.2 | 10.10.20.252 |
+| IDMZ | 10.10.20.0 | 255.255.255.0 | 10.10.20.2 | 10.10.20.252 |
+| OT Net | 172.16.0.0 | 255.255.255.0 | 172.16.0.2 | 10.10.20.252 |
 
  
 ACCOUNTS & LOGON
