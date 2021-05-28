@@ -455,7 +455,7 @@ g.	Now set the Description to ‘IT’ (if it is still showing as LAN) and click
 | SecOnion_Ports |Security Onion Wazuh and Osquery Ports | 1514 Wazuh Agent (TCP/UDP), 1515 Wazuh Registration Service TCP, 55000 Wazuh API (TCP), 8090 Osquery Endpoint (TCP) |
 | Web_Ports | HTTP and HTTPS Ports | 80 HTTP, 443 HTTPS |
  
-ADDING THE IDMZ GATEWAY
+### ADDING THE IDMZ GATEWAY
 1.	Navigate to System  Advanced  Networking and check the ‘Prefer IPv4 over IPv6’ box.
 2.	Scroll to the bottom of the page and click the ‘Save’ button.
 3.	Navigate to System  Routing  Gateways.
@@ -464,7 +464,7 @@ ADDING THE IDMZ GATEWAY
 6.	Set the Interface to ‘BRIDGE’ and the Name to ‘IDMZGWFW’.
 7.	Set the Gateway IP address to 11.11.11.3 and click the ‘Save’ button.
 8.	Click ‘Apply Changes’ when redirected back to the Gateways page.
-SETTING STATIC ROUTES
+### SETTING STATIC ROUTES
 1.	Navigate to System  Routing  Static Routes and click ‘Add’.
 2.	In the Destination network box, start typing ‘IDMZ_Network’ – the system should offer to complete the alias for the network.
 3.	Change the Gateway to ‘IDMZGWFW – 10.11.11.3’.
@@ -475,29 +475,27 @@ SETTING STATIC ROUTES
 8.	Set the Description to ‘OT Routing’ and click ‘Save’.
 9.	Apply the changes. Your static routes should look like the ones below (you may have aliases in place of the network addressing):
  
-CREATING FIREWALL RULES
-IT Interface Rules
+### CREATING FIREWALL RULES
+**IT Interface Rules**
 1.	Navigate to Firewall  Rules  IT.
-2.	Using the Add to Top, Add to End, Delete, Save, and Separator options, create rules that match the following screenshot:
-Note:
-The ‘Interface’ for all these rules should be ‘IT’.
-Use the Aliases defined previously to make this process easier.
-Use the ‘Block’ Action for the ‘Block to OT Net’ rule.
-Click the green tick-mark on the far left of the ‘Default allow LAN to any rule’ to disable the rule.
+2.	Using the Add to Top, Add to End, Delete, Save, and Separator options, create rules that match the following screenshot:<br>
+_Note:The ‘Interface’ for all these rules should be ‘IT’._
+_Use the Aliases defined previously to make this process easier._
+_Use the ‘Block’ Action for the ‘Block to OT Net’ rule._
+_Click the green tick-mark on the far left of the ‘Default allow LAN to any rule’ to disable the rule._<br>
  
-BRIDGE Interface Rules
+**BRIDGE Interface Rules**
 1.	While still on the Firewall  Rules  IT page, click the ‘Copy’ button (2 buttons right of the anchor looking button) on the ‘Default allow LAN to any rule’.
 2.	Uncheck ‘Disabled’ and change the Interface to ‘BRIDGE’.
 3.	Change the Source dropdown box to ‘any’.
 4.	Change the Description to ‘Pass Between Firewalls’ and click the ‘Save’ button.
 5.	Apply the changes.
 6.	Optionally, add a separator that says ‘Allow Communication Between Firewalls’ and place it above the rule:
- 
 7.	Shut the machine down and take a snapshot of the current state.
  
-IDMZ-FW (PFSENSE FIREWALL)
+# IDMZ-FW (PFSENSE FIREWALL)
 Reference: Improved Network Config Tables.
-Section 1: Creating the Virtual Machine
+## Section 1: Creating the Virtual Machine
 1.	Open New Virtual Machine Wizard in VMware.
 2.	Select Typical config.
 3.	Set Installer disc image file to: pfSense-CE-2.5.1-RELEASE-amd64.iso.
@@ -505,7 +503,7 @@ Section 1: Creating the Virtual Machine
 5.	Set maximum disk size to 20.0 GB.
 6.	Select Customize Hardware and change appropriately.
 7.	Finish the wizard.
-Section 2: Installing pfSense
+## Section 2: Installing pfSense
 Note: The GW-FW machine should be running before installing (for network access).
 1.	Boot the firewall appliance. [wait]
 2.	At the Copyright and distribution notice screen press ‘Enter’ to accept.
@@ -514,10 +512,10 @@ Note: The GW-FW machine should be running before installing (for network access)
 5.	Press ‘Enter’ to accept the default Auto (UFS) BIOS disk partition option. [wait]
 6.	At the Manual Configuration screen press ‘Enter’ to choose No.
 7.	Press ‘Enter’ to Reboot the firewall appliance. [wait]
-Section 3: Configuring Interfaces
+### Section 3: Configuring Interfaces
 1.	Select option 1 to assign interfaces manually:
-a.	Take notice of the MAC addresses listed for the valid interfaces (em0, em1, and em2).
-Note: These steps will assume em0 is associated with the Bridge Net Adapter, em1 the IDMZ Adapter, and em2 the OT Net adapter.
+a.	Take notice of the MAC addresses listed for the valid interfaces (em0, em1, and em2).<br>
+_Note: These steps will assume em0 is associated with the Bridge Net Adapter, em1 the IDMZ Adapter, and em2 the OT Net adapter._<br>
 b.	Type ‘n’ and press ‘Enter’ to disable VLAN configuration.
 c.	Type ‘em0’ and press ‘Enter’ when prompted for the WAN interface name.
 d.	Type ‘em1’ and press ‘Enter’ when prompted for the LAN interface name.
@@ -552,14 +550,13 @@ f.	Type ‘n’ and press ‘Enter’ to disable the DHCP server on the interfac
 g.	Type ‘n’ and press ‘Enter’ to decline reverting to HTTP for the web configurator. [wait]
 h.	Press ‘Enter’ to continue when prompted.
 5.	Once addressing is set, your display should look similar to the one below. 
-Section 4: Configuring the Firewall
-Note: The following steps assume VMware Virtual Networks are configured.
-CONFIGURING THE SETUP WIZARD
+## Section 4: Configuring the Firewall
+_Note: The following steps assume VMware Virtual Networks are configured._<br>
+### CONFIGURING THE SETUP WIZARD
 1.	Start a virtual machine that resides on the same subnet as the LAN interface of the pfSense firewall and open a web browser to the interface address assigned (e.g., https://10.10.20.2).
 2.	Accept the security risk and continue to the webpage if prompted.
 3.	Enter the default username (‘admin’) and password (‘pfsense’) to login to the firewall.
-4.	You should be presented with a screen that looks like the one below.
- 
+4.	You should be presented with a screen that looks like the one below. 
 5.	Click ‘Next’ to get started.
 6.	Click ‘Next again.
 7.	Make the following changes on the General Information screen:
@@ -569,19 +566,19 @@ c.	Set the Primary DNS Server to 10.11.11.2.
 d.	Keep the Override DNS setting enabled.
 8.	Click ‘Next’.
 9.	Change the time zone to ‘Canada/Pacific’ and click ‘Next’.
-10.	On the Configure WAN Interface page DISABLE “Block RFC1918 Private Networks” AND “Block bogon networks” and click ‘Next’.
-Note: This is required as our WAN interface resides on a private network subnet.
+10.	On the Configure WAN Interface page DISABLE “Block RFC1918 Private Networks” AND “Block bogon networks” and click ‘Next’.<br>
+_Note: This is required as our WAN interface resides on a private network subnet._<br>
 11.	Click ‘Next’ to accept the LAN interface addressing.
 12.	Change the Admin Password to something else if you wish or enter ‘pfsense’ in both boxes to retain the default. Click ‘Next’.
 13.	Click ‘Reload’ to confirm the changes.
 14.	Click the pfSense logo on the top left of the page to be taken to the Dashboard.
-FIXING DNS RESOLUTIONS
+### FIXING DNS RESOLUTIONS
 1.	From the Services menu along the top of the page navigate to DNS Resolver, and in the General Settings area of the page, uncheck the ‘Enable DNS resolver’ box. Scroll down to the bottom of the page and click the blue ‘Save’ button, followed by the green ‘Apply Changes’ button at the top of the page (this will appear after saving).
 2.	Next, go to the Services  DNS Forwarder page and enable the DNS forwarder. Also tick the following boxes in the DNS Query Forwarding section:
 a.	Query DNS servers sequentially.
 b.	Do not forward private reverse lookups.
 3.	Scroll down to the bottom of the page and click the ‘Save’ button, followed by the ‘Apply Changes’ button as done in the previous section.
-NAMING THE INTERFACES
+### NAMING THE INTERFACES
 1.	Go to Interfaces  WAN.
 2.	Change the Description to ‘BRIDGE’, scroll to the bottom of the page and click ‘Save’.
 3.	If you get an error message about The Router Advertisements Server being active on the interface, do the following:
@@ -593,7 +590,7 @@ e.	Click the ‘Save’ button at the bottom of the page.
 f.	Go back to Interfaces  WAN (or BRIDGE if it renamed) and change the IPv6 Configuration Type back to ‘None’.
 g.	Now set the Description to ‘BRIDGE’ (if it is still showing as WAN) and click ‘Save’ and then ‘Apply Changes’.
 4.	Use the same procedure to set the LAN interface description to ‘IDMZ’ and the OPT1 interface description to ‘OT’.
-CREATING ALIASES
+### CREATING ALIASES
 1.	Navigate to Firewall  Aliases.
 2.	Under the IP section of the page, click ‘Add’.
 3.	Use the following table to add IP Aliases and when done click ‘Apply Changes’.
@@ -629,25 +626,25 @@ SecOnion_Ports	Security Onion Wazuh and Osquery Ports	1514 Wazuh Agent (TCP/UDP)
 8090 Osquery Endpoint (TCP)
 Web_Ports	HTTP and HTTPS Ports	80 HTTP
 443 HTTPS
-EDITING THE GATEWAY
+### EDITING THE GATEWAY
 1.	Navigate to System  Advanced  Networking and check the ‘Prefer IPv4 over IPv6’ box.
 2.	Scroll to the bottom of the page and click the ‘Save’ button.
 3.	Navigate to System  Routing  Gateways.
 4.	Change the Default gateway IPv6 dropdown box to ‘None’ and click ‘Save’, then ‘Apply Changes’.
 5.	Click ‘Apply Changes’ when redirected back to the Gateways page.
-SETTING A STATIC ROUTE
+### SETTING A STATIC ROUTE
 1.	Navigate to System  Routing  Static Routes and click ‘Add’.
 2.	In the Destination network box, start typing ‘IT_Network’ – the system should offer to complete the alias for the network.
 3.	Set the Gateway to ‘IDMZGWFW – 10.11.11.2’.
 4.	Set the Description to ‘IT Net Routing’ and click ‘Save’.
 5.	Apply the changes. Your static route should look like the one below:
- 
-CREATING FIREWALL RULES
-BRIDGE Interface Rules
+
+### CREATING FIREWALL RULES
+**BRIDGE Interface Rules**
 1.	Navigate to Firewall  Rules  BRIDGE.
 2.	Create a new rule to match the screenshot below and apply changes:
- 
-IDMZ Interface Rules
+
+**IDMZ Interface Rules**
 1.	Navigate to Firewall  Rules  IDMZ.
 2.	Using the Add to Top, Add to End, Delete, Save, and Separator options, create rules that match the following screenshot:
 Note:
@@ -655,16 +652,15 @@ The ‘Interface’ for all these rules should be ‘IDMZ’.
 Use the Aliases defined previously to make this process easier.
 Use the ‘Block’ Action for the ‘Block to OT Net’ rule.
 Click the green tick-mark on the far left of the ‘Default allow LAN to any rule’ to disable the rule.
- 
-OT Interface Rules
+
+**OT Interface Rules**
 1.	Navigate to Firewall  Rules  OT.
 2.	Using the Add to Top, Add to End, Delete, Save, and Separator options, create rules that match the following screenshot:
- 
 3.	Shut the machine down and take a snapshot of the current state.
- 
-WINDOWS SERVER 2019
+
+# WINDOWS SERVER 2019
 Reference: Improved Network Config Tables.
-Section 1: Creating the Virtual Machine
+## Section 1: Creating the Virtual Machine
 1.	Open New Virtual Machine Wizard in VMware.
 2.	Select Typical config.
 3.	Select ‘I will install the operating system later’.
@@ -673,8 +669,8 @@ Section 1: Creating the Virtual Machine
 6.	Set maximum disk size to 60 GB.
 7.	Select Customize Hardware and change appropriately.
 8.	Finish the wizard.
-Section 2: Installing Windows Server
-Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access).
+## Section 2: Installing Windows Server
+_Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access)._<br>
 1.	Click ‘Edit virtual machine settings’ and add the 17763.737.190906-2324.rs5_release_svc_refresh_SERVER_EVAL_x64FRE_en-us_1.iso image to the CD/DVD connection.
 2.	Power on the virtual machine and press any key when prompted to load the installer.
 3.	Leave the install language set to English (United States).
@@ -687,24 +683,24 @@ Note: Both the GW-FW and IDMZ-FW machines should be running before installing (f
 10.	Select the single empty drive volume and press ‘Next’. [wait]
 11.	Once the initial install is complete, you should be presented with the ‘Customize settings’ page.
 12.	Set the Administrator password to ‘ServerPassw0rd! and click ‘Finish’.
-Section 3: Configuring
-BASIC SETTINGS
+## Section 3: Configuring
+### BASIC SETTINGS
 1.	Logon to the machine by right clicking on the VM tab and selecting ‘Send Ctrl + Alt + Del’, or by pressing Ctrl + Alt + Ins on your keyboard.
 2.	Enter the password set previously to logon.
 3.	Change the screen resolution to something appropriate (optional).
 4.	Set the power options so the screen does not turn off automatically.
 5.	In the Local Server section of the Server Manager window, do the following:
-a.	Configure the IPv4 static addressing.
-Note: The first DNS server should be the server itself (127.0.0.1). The second will be the subnet’s default gateway.
+a.	Configure the IPv4 static addressing.<br>
+_Note: The first DNS server should be the server itself (127.0.0.1). The second will be the subnet’s default gateway._<br>
 b.	Disable IPv6 networking.
 c.	Ensure the system date, time and time zone are set properly.
 d.	Change the computer name to ‘DC1’ and reboot to apply the change.
 6.	Logon once the system reboots.
-VMWARE TOOLS
+### VMWARE TOOLS
 1.	Right-click on the VM tab and select Install VMware Tools.
 2.	Run the VMware tools installer and choose Typical installation. Finish and reboot the system when prompted.
-Section 4: Adding Server Roles
-ACTIVE DIRECTORY DOMAIN SERVICES (AD DS) ROLE
+## Section 4: Adding Server Roles
+### ACTIVE DIRECTORY DOMAIN SERVICES (AD DS) ROLE
 1.	Logon once more, and on the Server Manager Dashboard, click ‘Add roles and features’.
 2.	Click ‘Next’ to acknowledge the first screen.
 3.	Leave ‘Role-based or feature-based installation selected and click ‘Next’.
@@ -714,7 +710,7 @@ ACTIVE DIRECTORY DOMAIN SERVICES (AD DS) ROLE
 7.	On the AD DS page, click ‘Next’ to acknowledge the notes about ideally having at least two domain controllers on a network and that a DNS server will be required.
 8.	Check the box at the top of the next page, ‘Restart the destination server automatically if required’ and then click ‘Install’.
 9.	Click the ‘Close’ button to dismiss the progress window.
-PROMOTE TO DOMAIN CONTROLLER
+### PROMOTE TO DOMAIN CONTROLLER
 1.	Once the AD DS role install completes, there should be a yellow caution triangle visible next to the flag icon on the top right of the Server Manager window.
 2.	Click the flag to view the ‘Post-deployment Configuration’ task and click on the link to ‘Promote this server to a domain controller’.
 3.	On the Deployment Configuration window, choose the option to ‘Add a new forest’, specify the root domain as ‘iacsplant.arpa’, and click ‘Next’.
@@ -726,26 +722,26 @@ PROMOTE TO DOMAIN CONTROLLER
 9.	Review the configuration options and click ‘Next’.
 10.	Once the Prerequisites Check is complete, click ‘Install’. [wait]
 11.	The system will automatically reboot once the promotion is complete. [wait]
-FINISHING UP
+### FINISHING UP
 1.	When the server finishes rebooting, logon to the newly created domain administrator account (IACSPLANT\Administrator) using the same password as before (‘ServerPassw0rd!’).
 2.	Open a command prompt window and do a ping test to verify connectivity between the server and the subnet default gateway. Also test a public name resolution (i.e.: www.google.ca). Both should be working at this point.
 Note: You may have to reconfigure the second DNS server (IDMZ subnet gateway address).
 3.	Shutdown the server and take a snapshot of the initial configuration.
-Section 5: Creating Groups and Users
+## Section 5: Creating Groups and Users
 Domain Users
 Group	First Name	Last Name	Logon Name	Password
 Domain Admins	IACS	Admin	iacsadmin	Passw0rd!
 Business	Matt	Main	mattmain	Passw0rd!
 SOC	Maria	Monitor	mariamon	Passw0rd!
 Engineers	Ed	Engineer	edeng	Passw0rd!
-CREATE A GROUP
-Note: The ‘Domain Admins’ group is already present in Windows Server and does not need to be created.
+### CREATE A GROUP
+_Note: The ‘Domain Admins’ group is already present in Windows Server and does not need to be created._<br>
 1.	From the Server Manager window, click Tools  Active Directory Users and Computers.
 2.	Expand the ‘iacsplant.arpa’ tree and click on the ‘Users’ folder.
 3.	Right-click in an empty space in the right-hand panel and choose New  Group.
 4.	Name the group.
 5.	Leave the scope set to Global and the type set to Security and click ‘OK’.
-CREATE A USER
+### CREATE A USER
 1.	From the Server Manager window, click Tools  Active Directory Users and Computers.
 2.	Expand the ‘iacsplant.arpa’ tree and click on the ‘Users’ folder.
 3.	Right-click in an empty space in the right-hand panel and choose New  User.
@@ -763,7 +759,7 @@ LOGON AS A DOMAIN USER
 3.	Type the username of the domain account to logon as (i.e.: ‘iacsadmin’).
 4.	Fill in the password and press ‘Enter’.
 5.	You should now be logged on as the domain user on the iacsplant.arpa domain.
-Section 6: Group Policy (Firewall Rule)
+## Section 6: Group Policy (Firewall Rule)
 1.	From the Server Manager window, click Tools  Group Policy Management.
 2.	Expand the tree Forest: iacsplant.arpa  Domains  iacsplant.arpa.
 3.	Right-click on Starter GPOs and select ‘New’.
@@ -779,22 +775,22 @@ Section 6: Group Policy (Firewall Rule)
 13.	Right-click on ‘iacsplant.arpa’ and select ‘Link an Existing GPO’.
 14.	From the Group Policy objects list, choose the ‘Allow ICMP Echo/Reply’ and click ‘OK’.
 15.	Shut the machine down and take a snapshot of the current state.
-Section 7: Joining the Domain
+## Section 7: Joining the Domain
 1.	Logon to the Windows 10 machine (i.e.: main-wkstn) normally.
 2.	Open the Control Panel and navigate to System and Security  System and click ‘Change settings’ on the right-hand side of the window.
 3.	Click the ‘Change…’ button to rename the computer or change its domain or workgroup.
 4.	Change the Computer name (i.e.: ‘main-wkstn’).
 5.	Set the Member of selection radial to Domain, and enter ‘iacsplant.arpa’.
 6.	Click ‘OK’.
-7.	Use the recently created IACS Admin account to join the computer to the domain (username: ‘iacsadmin’, password: ‘Passw0rd!’).
-Note: You must use an administrator account to join a machine to a domain.
+7.	Use the recently created IACS Admin account to join the computer to the domain (username: ‘iacsadmin’, password: ‘Passw0rd!’).<br>
+_Note: You must use an administrator account to join a machine to a domain._<br>
 8.	Click ‘OK’ on the dialog box welcoming you to the new domain.
 9.	Click ‘Restart Now’ on the next pop-up box.
 10.	On reboot, use the ‘Other user’ option to logon as the IACS Admin user and confirm addition. [wait]
 11.	Repeat these steps for the remaining Windows 10 workstation machines using the same naming scheme (e.g.: mon-wkstn, eng-wkstn). 
-MAIN-WKSTN (WINDOWS 10)
-Reference: Improved Network Config Tables.
-Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before installing (for network and domain access).
+# MAIN-WKSTN (WINDOWS 10)
+Reference: Improved Network Config Tables.<br>
+_Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before installing (for network and domain access)._<br>
 1.	Open MSEdge-Win10-VMware.ovf in VMware.
 2.	Change the hardware configuration.
 3.	Boot machine and install VMware Tools and restart.
@@ -809,9 +805,9 @@ Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before insta
 12.	Verify the host is able to ping the GW-FW firewall (default gateway) and reach the internet.
 13.	Install the ‘new’ Edge web browser (based on Chromium).
 14.	Shut the machine down and take a snapshot of the current state.
-MON-WKSTN (WINDOWS 10)
-Reference: Improved Network Config Tables.
-Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before installing (for network and domain access).
+# MON-WKSTN (WINDOWS 10)
+Reference: Improved Network Config Tables.<br>
+_Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before installing (for network and domain access)._<br>
 1.	Open MSEdge-Win10-VMware.ovf in VMware.
 2.	Change the hardware configuration.
 3.	Boot machine and install VMware Tools and restart.
@@ -826,9 +822,9 @@ Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before insta
 12.	Verify the host is able to ping the IDMZ-FW firewall (default gateway) and reach the internet.
 13.	Install the ‘new’ Edge web browser (based on Chromium) so that Security Onion and Splunk Dashboards will load with full functionality later on.
 14.	Shut the machine down and take a snapshot of the current state.
-ENG-WKSTN (WINDOWS 10)
-Reference: Improved Network Config Tables.
-Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before installing (for network and domain access).
+# ENG-WKSTN (WINDOWS 10)
+Reference: Improved Network Config Tables.<br>
+_Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before installing (for network and domain access)._<br>
 1.	Open MSEdge-Win10-VMware.ovf in VMware.
 2.	Change the hardware configuration.
 3.	Boot machine and install VMware Tools and restart.
@@ -842,10 +838,10 @@ Note: The GW-FW, IDMZ-FW, and Win-Server machines should be running before insta
 11.	Reboot and logon to the system using the Engineer user account.
 12.	Verify the host is able to ping the IDMZ-GW firewall (default gateway).
 13.	Shut the machine down and take a snapshot of the current state. 
-HONEYPOT (KUBUNTU)
+# HONEYPOT (KUBUNTU)
 Reference: Improved Network Config Tables.
-Section 1: Installing Kubuntu
-Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access).
+## Section 1: Installing Kubuntu
+_Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access)._<br>
 1.	Open the New Virtual Machine Wizard in VMware and select the kubuntu-20.04.2.0-desktop-amd64.iso image file.
 2.	VMware should detect the image as based on Ubuntu 64-bit 20.04.2.0 and offer ‘Easy Install’.
 3.	Set the Personalize Linux options to the following:
@@ -859,18 +855,18 @@ d.	Confirm: honeypot
 Note: For now, connect a NAT network adapter for the install process so VMware is able to connect to the internet and automate the process. Once finished setting up the Honeypot, change the NIC to the OT Net.
 7.	Finish the setup wizard and boot the machine to let VMware take care of the install. [wait]
 8.	If you have issues with the automated installer, delete the machine and repeat steps 1 – 6. Before booting this time, remove the 2 drives VMware adds to facilitate the auto-install process.
-Section 2: Configuring Settings
+## Section 2: Configuring Settings
 1.	Change power options so the machine does not go to sleep or shut off the display automatically.
 2.	Ensure time and time zone settings are correct.
 3.	Set static IPv4 addressing.
 4.	Set the system hostname to ‘honeypot’ by running ‘sudo hostnamectl set-hostname honeypot’ and then restarting the system.
-Section 3: Installing Conpot
+## Section 3: Installing Conpot
 1.	Open a terminal and run the following commands to update the package database and install dependencies before installing Conpot:
 a.	sudo apt update
 b.	sudo apt install python3-pip
 c.	sudo apt install python3-virtualenv
-d.	sudo apt install git libsmi2ldbl smistrip libxslt1-dev python3.6-dev libevent-dev default-libmysqlclient-dev
-Note: If there is an error that ‘python3.6-dev’ is not found, you need to update ppa and then update the system again to install python3.6.
+d.	sudo apt install git libsmi2ldbl smistrip libxslt1-dev python3.6-dev libevent-dev default-libmysqlclient-dev<br>
+_Note: If there is an error that ‘python3.6-dev’ is not found, you need to update ppa and then update the system again to install python3.6._<br>
 i.	sudo add-apt-repository ppa:deadsnakes/ppa
 ii.	sudo apt update
 iii.	sudo apt install python3.6
@@ -879,18 +875,18 @@ a.	virtualenv --python=python3.6 conpot
 b.	source conpot/bin/activate
 3.	Upgrade basic tools and install Conpot from PyPI:
 a.	pip3 install --upgrade pip
-b.	pip3 install --upgrade setuptools
-Note: If there is an error that ‘pycrypto is not found, you need to uninstall pycrypto and install pycryptodome
+b.	pip3 install --upgrade setuptools<br>
+_Note: If there is an error that ‘pycrypto is not found, you need to uninstall pycrypto and install pycryptodome_<br>
 iv.	pip3 uninstall pycrpyto
 v.	pip3 install pycryptodome
 c.	pip3 install cffi
-d.	pip3 install conpot
-Note: If there is an error that ‘stix distribution is not found’, you need to install sphinx-rtd-theme.
+d.	pip3 install conpot<br>
+_Note: If there is an error that ‘stix distribution is not found’, you need to install sphinx-rtd-theme._<br>
 i.	pip3 install sphinx-rtd-theme
 4.	Start Conpot:
-a.	conpot -f --template default
-Note: default is the template which contains HTTP, MODBUS, S7COMM, and SNMP. There are other templates available such as “proxy” which demonstrates the proxy feature.
-Note: if there is a Permission error that Conpot cannot reach conpot.log file, use chmod command to modify file permission. 
+a.	conpot -f --template default<br>
+_Note: default is the template which contains HTTP, MODBUS, S7COMM, and SNMP. There are other templates available such as “proxy” which demonstrates the proxy feature._<br>
+_Note: if there is a Permission error that Conpot cannot reach conpot.log file, use chmod command to modify file permission. _<br>
 i.	sudo chmod -R a+rw /usr/local/lib/python3.8
 Section 4: Creating a Start Script
 1.	Create a new file called startconpot.sh in the home directory and open it for editing:
@@ -898,9 +894,13 @@ a.	cd ~/
 b.	touch startconpot.sh
 c.	nano startconpot.sh
 2.	Paste / type the following:
+
+```
 #!/bin/bash
 source conpot/bin/activate
 conpot -f --template default
+```
+
 3.	Save the file and add the executable property:
 a.	Ctrl + X
 b.	‘y’
@@ -908,34 +908,32 @@ c.	‘Enter’
 d.	chmod +x startconpot.sh
 4.	To start Conpot from now on, open a terminal to the home directory and run the script:
 a.	./startconpot.sh
-Section 5: Finishing Up
+## Section 5: Finishing Up
 1.	Shut the machine down and take a snapshot of the current state. 
-SPLUNK
-Section 1: Installing Splunk
-Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access).
+# SPLUNK
+## Section 1: Installing Splunk
+_Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access)._<br>
 1.	Start the Honeypot (Kubuntu) machine in VMware.
 2.	Install the wget command and download Splunk:
 a.	sudo apt install wget
 b.	wget -O splunk-8.2.0-e053ef3c985f-linux-2.6-amd64.deb 'https://www.splunk.com/bin/splunk/DownloadActivityServlet?architecture=x86_64&platform=linux&version=8.2.0&product=splunk&filename=splunk-8.2.0-e053ef3c985f-linux-2.6-amd64.deb&wget=true'
 c.	Install and start Splunk by accepting the license.
-d.	sudo dpkg -i <splunk_package_name>.deb (i.e.: sudo dpkg -i splunk-8.2.0-e053ef3c985f-linux-2.6-amd64.deb)
- 
-Note: ignore the error that there is no file or directory.
+d.	sudo dpkg -i <splunk_package_name>.deb (i.e.: sudo dpkg -i splunk-8.2.0-e053ef3c985f-linux-2.6-amd64.deb)<br>
+_Note: ignore the error that there is no file or directory._<br>
 e.	sudo /opt/splunk/bin/splunk start --accept-license
 3.	Provide an administrator username for Splunk (i.e.: honeypot)
 4.	Provide a password for Splunk (i.e.: honeypot) 
-Section 2: Setting up Splunk
+## Section 2: Setting up Splunk
 1.	Open Firefox and access the Splunk web interface (ubuntu:8000 or 127.0.0.1:8000).
 2.	Login with the administrator username and password (i.e.: honeypot).
 3.	Go to the Settings and select Licensing under System.
 4.	To use full features of Splunk, click ‘Change license group’.
-5.	Make sure ‘Enterprise Trial License’ is selected at the bottom of the page. 
-Note: Do not change the license if ‘Enterprise Trial license’ is already selected. If you switch to another license, you cannot return to the trial.
+5.	Make sure ‘Enterprise Trial License’ is selected at the bottom of the page.<br>
+_Note: Do not change the license if ‘Enterprise Trial license’ is already selected. If you switch to another license, you cannot return to the trial._<br>
 6.	Go to the Settings and under Data select Indexes to add new index.
 7.	Click ‘New Index’ green button on top right of the page.
 8.	Provide the index name ‘conpot’ and leave other parts as default. Click ‘Save’.
 9.	Go to Splunk main page and click the ‘Add Data’ icon.
- 
 10.	Click the ‘Monitor’ icon and select ‘Files & Directories’.
 11.	Provide the conpot.log file location (i.e.: /opt/conpot/conpot.log or /home/honeypot/conpot.log) and then click ‘Next’.
 12.	On the Set Source Type page, verify the log file timestamps are recognized and click ‘Next’.
@@ -944,8 +942,7 @@ Note: Do not change the license if ‘Enterprise Trial license’ is already sel
 15.	Click ‘Review’ and then ‘Submit’.
 16.	Return to the Splunk main page and click ‘Search & Reporting’ to search data by index.
 17.	Type the target index (i.e.: index=”conpot”) in the search box and check if the real time honeypot data is connected to Splunk.
- 
-Section 3: Setting up Splunk Alerts
+## Section 3: Setting up Splunk Alerts
 1.	Search by index and keywords based on the table below. For example, search ‘index=”conpot” “FTP”’ and then create alerts.
 Protocol	Alert Title	Email - Severity	Triggered - Alert
 Severity	Search 
@@ -953,14 +950,13 @@ Modbus	Conpot Modbus Traffic	Highest	Critical	Index=“conpot” “Modbus traff
 HTTP	Conpot HTTP GET Request	High	High	Index=“conpot” “HTTP GET request”
 SNMP	Conpot SNMP Session	Normal	Medium	Index=“conpot” “SNMP session from”
 FTP	Conpot FTP Traffic	Low	Low	Index=“conpot” “FTP”
-
  
 2.	Provide the title and change alert type to ‘Real-time’.
 3.	Select ‘Per-Result’ to trigger alerts whenever the search returns a result.
 4.	Add two trigger actions:
 a.	Add ‘ADD to Triggered Alerts’ and provide severity based on the table.
-b.	Add ‘Send email’ and enter an email address in the ‘To’ field. Also, provide severity based on the table and leave other fields as default. (i.e.: incswhiptail@gmail.com)
-Note: For this project, we created a Gmail account. If you use a personal email, you might get a security alert from Gmail.
+b.	Add ‘Send email’ and enter an email address in the ‘To’ field. Also, provide severity based on the table and leave other fields as default. (i.e.: incswhiptail@gmail.com)<br>
+_Note: For this project, we created a Gmail account. If you use a personal email, you might get a security alert from Gmail._<br>
 5.	Save the alerts.
 6.	Go to Settings and select Server Settings under System.
 7.	Click ‘Email settings’ and provide the following information:
@@ -970,20 +966,18 @@ c.	Username: incswhiptail@gmail.com
 d.	Password: [REDACTED]
 e.	Leave other fields as default, but you can customize the email format later.
 8.	Click ‘Save’ at the bottom of the page.
-Section 4: Perform Splunk Alert Simulation
+## Section 4: Perform Splunk Alert Simulation
 1.	As a test, run Nmap to generate FTP logs and check ‘Triggered Alerts’.
- 
 2.	Also, login to the administrator email:
 a.	Go to the gmail.com
 b.	 Username: incswhiptail@gmail.com / password: [REDACTED]
 c.	Check if you got the alert email from Splunk.
- 
 3.	At this point you may also login to the Splunk Dashboard from the Mon-Wkstn by navigating to 10.10.20.25:8000 in the Microsoft Edge browser (username ‘honeypot’, password ‘honeypot’).
-Section 5: Finishing Up
+## Section 5: Finishing Up
 1.	Shut the machine down and take a snapshot of the current state. 
-SEC-ONION (SECURITY ONION SIEM)
+# SEC-ONION (SECURITY ONION SIEM)
 Reference: Improved Network Config Tables.
-Section 1: Creating the Virtual Machine
+## Section 1: Creating the Virtual Machine
 1.	Open New Virtual Machine Wizard in VMware.
 2.	Select Typical config.
 3.	Set Installer disc image file to: securityonion-2.3.50.iso.
@@ -992,8 +986,8 @@ Section 1: Creating the Virtual Machine
 6.	Set maximum disk size to 150 GB.
 7.	Select Customize Hardware and change appropriately.
 8.	Finish the wizard.
-Section 2: Installing Security Onion
-Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access).
+## Section 2: Installing Security Onion<br>
+_Note: Both the GW-FW and IDMZ-FW machines should be running before installing (for network access)._<<br>
 1.	Boot the machine. [wait]
 2.	At the warning screen type ‘yes’ and press ‘Enter’ to continue the installation.
 3.	Set the administrative username to ‘seconion’.
@@ -1039,15 +1033,15 @@ Note: Both the GW-FW and IDMZ-FW machines should be running before installing (f
 43.	Allow the IDMZ subnet (i.e.: 10.10.20.0/24) access to the web tools.
 44.	On the summary screen, select ‘Yes’ to confirm and install. [wait]
 45.	Once the install is complete, press ‘Enter’ to reboot the system.
-Section 3: Setting up Wazuh
-References:
+## Section 3: Setting up Wazuh
+### References:
 •	https://docs.securityonion.net/en/2.3/wazuh.html#adding-agents 
 •	https://documentation.wazuh.com/3.13/user-manual/registering/command-line-registration.html 
-GETTING THE INSTALLERS
+### GETTING THE INSTALLERS
 1.	Using the Mon-Wkstn running Windows 10, access the Security Onion web interface (10.10.20.253).
 2.	Click on the Downloads section in the left-hand menu to view available packages customized for this Security Onion installation.
 3.	Download Wazuh Agents for Windows and Debian based Linux and copy them to your host machine.
-ALLOWING AGENT CONNECTIONS
+### ALLOWING AGENT CONNECTIONS
 1.	On the Mon-Wkstn machine, open PowerShell and SSH to the Security Onion box (ssh seconion@10.10.20.253).
 2.	If prompted, type ‘yes’ to accept the key fingerprint and continue connecting.
 3.	Enter the password for the seconion user to login (‘seconion’).
@@ -1065,19 +1059,19 @@ ALLOWING AGENT CONNECTIONS
 15.	Enter the ID number of the agent to extract a key for (i.e.: 002).
 16.	Copy the key and use it to authenticate the new agent when setting up the installer package as outlined in the following section.
 17.	Repeat steps 9 through 16 for each new agent to be added.
-ADDING AN AGENT (WINDOWS)
+### ADDING AN AGENT (WINDOWS)
 1.	Copy the wazuh-agent-3.13.1-1.msi file to the Windows host.
 2.	Run the MSI Wazuh Agent installer on the host machine.
 3.	Agree to the license agreement and continue the installation.
 4.	Check the ‘Run Agent configuration interface’ box and click ‘Finish’.
 5.	In the ‘Manager IP’ field, enter the Security Onion management interface IP (i.e.: 10.10.20.253).
-6.	In the ‘Authentication key’ box paste the code copied in the previous section (Allowing Agent Connections – Step 16) for this specific agent.
+6.	In the ‘Authentication key’ box paste the code copied in the previous section (Allowing Agent Connections – Step 16) for this specific ### agent.
 7.	Click ‘Save’ and then ‘OK’ to confirm adding the key for the new agent.
 8.	Click Manage  Restart to start the agent service with the updated settings.
 9.	Click the ‘Refresh’ button to verify the status as running.
 10.	Repeat these steps to add the agent service to the remaining Windows-based host machines.
-Windows machines that should be added: Win-Server, Mon-Wkstn, Main-Wkstn, Eng-Wkstn.
-ADDING AN AGENT (LINUX)
+**Windows machines that should be added: Win-Server, Mon-Wkstn, Main-Wkstn, Eng-Wkstn.**
+### ADDING AN AGENT (LINUX)
 1.	Copy the wazuh-agent_3.13.1-1_amd64.deb file to the Linux host.
 2.	Run the .deb Wazuh Agent installer on the host machine.
 3.	Click ‘Install Package’ and enter the system password.
@@ -1087,13 +1081,13 @@ ADDING AN AGENT (LINUX)
 7.	Finally, restart the Wazuh agent using the command, ‘sudo systemctl restart wazuh-agent.service’.
 8.	Repeat these steps to add the agent service to the remaining Linux-based host machines.
 Linux machines that should be added: Honeypot, Modbus-Server.
-Section 3: Setting up Osquery
+## Section 3: Setting up Osquery
 Reference: https://docs.securityonion.net/en/2.3/osquery.html#agents-deployment 
-GETTING THE PACKAGES
+### GETTING THE PACKAGES
 1.	Using the Mon-Wkstn running Windows 10, access the Security Onion web interface (10.10.20.253).
 2.	Click on the Downloads section in the left-hand menu to view available packages customized for this Security Onion installation.
 3.	Download Osquery Packages and Configs for Windows and Debian based Linux and copy them to your host machine.
-ALLOWING OSQUERY CONNECTIONS
+### ALLOWING OSQUERY CONNECTIONS
 1.	On the Mon-Wkstn machine, open PowerShell and SSH to the Security Onion box (ssh seconion@10.10.20.253).
 2.	If prompted, type ‘yes’ to accept the key fingerprint and continue connecting.
 3.	Enter the password for the seconion user to login (‘seconion’).
@@ -1101,17 +1095,17 @@ ALLOWING OSQUERY CONNECTIONS
 5.	Type ‘o’ to setup access on TCP port 8090 for Osquery endpoints.
 6.	Enter the network address range to allow agent collection on (i.e.: 10.10.20.0/24 (IDMZ)).
 7.	Repeat steps 8 through 10 for the IT and OT network address ranges.
-ADDING AN AGENT (WINDOWS)
+### ADDING AN AGENT (WINDOWS)
 1.	Copy the Osquery msi-launcher.msi and launcher-msi.flags.txt files to the Windows host.
 2.	Run the Osquery MSI launcher file.
-Windows machines that should be added: Win-Server, Mon-Wkstn, Main-Wkstn, Eng-Wkstn.
-ADDING AN AGENT (LINUX)
+**Windows machines that should be added: Win-Server, Mon-Wkstn, Main-Wkstn, Eng-Wkstn.**
+### ADDING AN AGENT (LINUX)
 1.	Copy the Osquery deb-launcher.deb and launcher.flags.txt files to the Linux host.
 2.	Run the .deb Wazuh Agent installer on the host machine.
 3.	Click ‘Install Package’ and enter the system password.
 Linux machines that should be added: Honeypot, Modbus-Server.
-Section 4: Setting up Syslog
-ALLOWING CONNECTIONS
+## Section 4: Setting up Syslog
+### ALLOWING CONNECTIONS
 1.	On the Mon-Wkstn machine, open PowerShell and SSH to the Security Onion box (ssh seconion@10.10.20.253).
 2.	If prompted, type ‘yes’ to accept the key fingerprint and continue connecting.
 3.	Enter the password for the seconion user to login (‘seconion’).
@@ -1119,8 +1113,8 @@ ALLOWING CONNECTIONS
 5.	Type ‘s’ to setup access on TCP/UDP port 514 for Syslog devices.
 6.	Enter 10.10.20.2 as the IP address to allow (IDMZ interface of the IDMZ-FW firewall). [wait]
 7.	Repeat steps 4 and 5, and this time enter 10.11.11.2 as the allowed IP address (Bridge Net interface of the GW-FW firewall). [wait]
-ENABLING SYSLOG ON THE FIREWALLS (GW-FW & IDMZ-FW)
-IDMZ-FW
+### ENABLING SYSLOG ON THE FIREWALLS (GW-FW & IDMZ-FW)
+**IDMZ-FW**
 1.	Login to the IDMZ-FW web management interface from the Mon-Wkstn.
 2.	Navigate to Status  System Logs  Settings.
 3.	At the top of the page, change the Log Message Format selector to syslog.
@@ -1130,7 +1124,7 @@ IDMZ-FW
 7.	Set the first remote log server box to 10.10.20.253 (Security Onion IP address).
 8.	Check the ‘Everything’ box next to Remote Syslog Contents to send all log messages to the SIEM.
 9.	Click the ‘Save’ button at the bottom of the page.
-GW-FW
+**GW-FW**
 1.	Login to the GW-FW web management interface from the Main-Wkstn.
 2.	Navigate to Status  System Logs  Settings.
 3.	At the top of the page, change the Log Message Format selector to syslog.
@@ -1140,5 +1134,5 @@ GW-FW
 7.	Set the first remote log server box to 10.10.20.253 (Security Onion IP address).
 8.	Check the ‘Everything’ box next to Remote Syslog Contents to send all log messages to the SIEM.
 9.	Click the ‘Save’ button at the bottom of the page.
-Section 5: Finishing Up
+## Section 5: Finishing Up
 1.	Shut the machine down and take a snapshot of the current state.
