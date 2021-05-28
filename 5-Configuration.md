@@ -171,8 +171,8 @@ _Note: For now, connect a NAT network adapter for the install process so VMware 
 a.	sudo apt update
 b.	sudo apt install python3-pip
 c.	sudo pip3 install pyModbus twisted cryptography bcrypt pyasn1
-2.	Create a file on the Desktop called ‘Modbus_server.py’ containing the following:
-_Note: Double-check the formatting as copy-pasting from a Word doc / PDF can introduce issues. It may be a good idea to paste into Notepad first, and then copy-paste from there into the VM._
+2.	Create a file on the Desktop called ‘Modbus_server.py’ containing the following:<br>
+_Note: Double-check the formatting as copy-pasting from a Word doc / PDF can introduce issues. It may be a good idea to paste into Notepad first, and then copy-paste from there into the VM._<br>
 ```
 #!/usr/bin/env python
 Asynchronous Modbus Server Built in Python using the pyModbus module
@@ -209,13 +209,13 @@ Section 4: Finishing Up
 1.	Shut down the system.
 2.	Change the NIC from the NAT adapter to one on the OT Net.
 3.	Reboot the system.
-4.	Set static IP addressing based on the network environment you are setting up (Original or Improved).
-Note: If setting up on the Improved network, set the DNS server to DC1 (10.10.20.252).
+4.	Set static IP addressing based on the network environment you are setting up (Original or Improved).<br>
+_Note: If setting up on the Improved network, set the DNS server to DC1 (10.10.20.252)._<br>
 5.	Shut down the system once more and take a snapshot of the current state. 
-ORIGINAL NETWORK SETUP
-GW-FW (PFSENSE FIREWALL)
+# ORIGINAL NETWORK SETUP
+## GW-FW (PFSENSE FIREWALL)
 Reference: Original Network Config Tables.
-Section 1: Creating the Virtual Machine
+## Section 1: Creating the Virtual Machine
 1.	Open New Virtual Machine Wizard in VMware.
 2.	Select Typical config.
 3.	Set Installer disc image file to: pfSense-CE-2.5.1-RELEASE-amd64.iso.
@@ -223,7 +223,7 @@ Section 1: Creating the Virtual Machine
 5.	Set maximum disk size to 20.0 GB.
 6.	Select Customize Hardware and change appropriately.
 7.	Finish the wizard.
-Section 2: Installing pfSense
+## Section 2: Installing pfSense
 1.	Boot the firewall appliance. [wait]
 2.	At the Copyright and distribution notice screen press ‘Enter’ to accept.
 3.	Press ‘Enter’ to Install.
@@ -231,13 +231,12 @@ Section 2: Installing pfSense
 5.	Press ‘Enter’ to accept the default Auto (UFS) BIOS disk partition option. [wait]
 6.	At the Manual Configuration screen press ‘Enter’ to choose No.
 7.	Press ‘Enter’ to Reboot the firewall appliance. [wait]
-Section 3: Configuring Interfaces
+## Section 3: Configuring Interfaces
 1.	Once the restart is complete, you should see a screen like the one below.
- 
 2.	Select option 1 to assign interfaces manually.
 3.	Sample sub-steps follow:
-a.	Take notice of the MAC addresses listed for the valid interfaces (em0 and em1).
-Note: These steps will assume em0 is associated with the Public LAN Adapter and em1 the IT LAN Adapter.
+a.	Take notice of the MAC addresses listed for the valid interfaces (em0 and em1).<br>
+_Note: These steps will assume em0 is associated with the Public LAN Adapter and em1 the IT LAN Adapter._<br>
 b.	Type ‘n’ and press ‘Enter’ to disable VLAN configuration.
 c.	Type ‘em0’ and press ‘Enter’ when prompted for the WAN interface name.
 d.	Type ‘em1’ and press ‘Enter’ when prompted for the LAN interface name.
@@ -247,8 +246,8 @@ a.	Type ‘1’ and press ‘Enter’ to set the WAN interface addressing.
 b.	Type ‘n’ and press ‘Enter’ to decline IPv4 DHCP configuration.
 c.	Input the static IPv4 address 192.168.50.10 and press ‘Enter’.
 d.	Type ‘24’ for the subnet bit count and press ‘Enter’.
-e.	Set the Default Gateway address to 192.168.50.1 and press ‘Enter’.
-Note: VMware Virtual Network Editor steps must be completed for this Gateway address to be valid.
+e.	Set the Default Gateway address to 192.168.50.1 and press ‘Enter’.<br>
+_Note: VMware Virtual Network Editor steps must be completed for this Gateway address to be valid._<br>
 f.	Type ‘n’ and press ‘Enter’ to decline IPv6 DHCP configuration.
 g.	Leave the field blank and press ‘Enter’ to skip IPv6 addressing.
 h.	Type ‘n’ and press ‘Enter’ to decline reverting to HTTP for the web configurator. [wait]
@@ -263,14 +262,13 @@ f.	Type ‘n’ and press ‘Enter’ to disable the DHCP server on the interfac
 g.	Type ‘n’ and press ‘Enter’ to decline reverting to HTTP for the web configurator. [wait]
 h.	Press ‘Enter’ to continue when prompted.
 6.	Once addressing is set, your display should look similar to the one below. 
-Section 4: Configuring the Firewall
-Note: The following steps assume VMware Virtual Networks are configured.
+## Section 4: Configuring the Firewall
+_Note: The following steps assume VMware Virtual Networks are configured._<br>
 1.	Start a virtual machine that resides on the same subnet as the LAN interface of the pfSense firewall and open a web browser to the interface address assigned (e.g., https://10.10.10.2).
 Note: If you don’t yet have a VM on this subnet, you can install the Main-Wkstn (Windows 7) machine and then come back to complete this Firewall configuration.
 2.	Accept the security risk and continue to the webpage if prompted.
 3.	Enter the default username (‘admin’) and password (‘pfsense’) to login to the firewall.
 4.	You should be presented with a screen that looks like the one below.
- 
 5.	Click ‘Next’ to get started.
 6.	Click ‘Next again.
 7.	Make the following changes on the General Information screen:
@@ -281,7 +279,7 @@ d.	Keep the Override DNS setting enabled.
 8.	Click ‘Next’.
 9.	Change the time zone to ‘Canada/Pacific’ and click ‘Next’.
 10.	On the Configure WAN Interface page DISABLE “Block RFC1918 Private Networks” and click ‘Next’.
-Note: This is required as our WAN interface resides on a private network subnet.
+_Note: This is required as our WAN interface resides on a private network subnet._<br>
 11.	Click ‘Next’ to accept the LAN interface addressing (completed in Section 3: Configuring Interfaces).
 12.	Change the Admin Password to something else if you wish or enter ‘pfsense’ in both boxes to retain the default. Click ‘Next’.
 13.	Click ‘Reload’ to confirm the changes.
@@ -291,13 +289,12 @@ a.	Query DNS servers sequentially.
 b.	Do not forward private reverse lookups.
 16.	Scroll down to the bottom of the page and click the ‘Save’ button, followed by the ‘Apply Changes’ button as done in the previous section.
 17.	Finally, click the pfSense logo on the top left of the page to be taken to the Dashboard. The system should now be able to check for updates and perform public internet name resolutions. Your screen should look similar to the one below.
- 
 18.	Shut the machine down and take a snapshot of the current state.
- 
-MAIN-WKSTN (WINDOWS 7)
-Reference: Original Network Config Tables.
-Note: The GW-FW machine should be running before installing (for network access).
-Section 1: Installing Windows
+
+# MAIN-WKSTN (WINDOWS 7)
+Reference: Original Network Config Tables.<br>
+_Note: The GW-FW machine should be running before installing (for network access)._<br>
+## Section 1: Installing Windows
 1.	Open IE11-Win7-VMWare.ovf in VMware (Ignore error regarding OVF inspection failure).
 2.	Change hardware configuration.
 3.	Boot machine and install VMware Tools and restart.
@@ -311,7 +308,7 @@ Section 1: Installing Windows
 11.	Verify host is able to access the public internet (via pfSense gateway).
 12.	Shutdown the machine.
 13.	Take a snapshot of the initial configuration.
-Section 2: Installing Office
+## Section 2: Installing Office
 1.	Boot the system and use the virtual CD/DVD drive to attach the ‘Microsoft Office Standard 2007.iso’ image file.
 2.	Run the setup when prompted or start it manually by accessing the drive in Windows Explorer.
 3.	Leave the product key field blank and click ‘Continue’.
@@ -320,9 +317,9 @@ Section 2: Installing Office
 6.	Click ‘Install Now’. [wait]
 7.	Click ‘Close’ when the installer finishes and disconnect the disc image from the VM.
 8.	Shutdown the machine and take a snapshot.
-ENG-WKSTN (WINDOWS 7)
-Reference: Original Network Config Tables.
-Note: The GW-FW machine should be running before installing (for network access).
+# ENG-WKSTN (WINDOWS 7)
+Reference: Original Network Config Tables.<br>
+_Note: The GW-FW machine should be running before installing (for network access)._<br>
 1.	Open IE11-Win7-VMWare.ovf in VMware (Ignore error regarding OVF inspection failure).
 2.	Change hardware configuration.
 3.	Boot machine and install VMware Tools and restart.
@@ -336,10 +333,10 @@ Note: The GW-FW machine should be running before installing (for network access)
 11.	Verify host is able to access the public internet (via pfSense gateway).
 12.	Shutdown the machine.
 13.	Take a snapshot of the initial configuration. 
-IMPROVED NETWORK SETUP
+# IMPROVED NETWORK SETUP
 GW-FW (PFSENSE FIREWALL)
 Reference: Improved Network Config Tables.
-Section 1: Creating the Virtual Machine
+## Section 1: Creating the Virtual Machine
 1.	Open New Virtual Machine Wizard in VMware.
 2.	Select Typical config.
 3.	Set Installer disc image file to: pfSense-CE-2.5.1-RELEASE-amd64.iso.
@@ -347,7 +344,7 @@ Section 1: Creating the Virtual Machine
 5.	Set maximum disk size to 20.0 GB.
 6.	Select Customize Hardware and change appropriately.
 7.	Finish the wizard.
-Section 2: Installing pfSense
+## Section 2: Installing pfSense
 1.	Boot the firewall appliance. [wait]
 2.	At the Copyright and distribution notice screen press ‘Enter’ to accept.
 3.	Press ‘Enter’ to Install.
@@ -355,10 +352,10 @@ Section 2: Installing pfSense
 5.	Press ‘Enter’ to accept the default Auto (UFS) BIOS disk partition option. [wait]
 6.	At the Manual Configuration screen press ‘Enter’ to choose No.
 7.	Press ‘Enter’ to Reboot the firewall appliance. [wait]
-Section 3: Configuring Interfaces
+## Section 3: Configuring Interfaces
 1.	Select option 1 to assign interfaces manually:
-a.	Take notice of the MAC addresses listed for the valid interfaces (em0, em1, and em2).
-Note: These steps will assume em0 is associated with the Public LAN Adapter, em1 the IT LAN Adapter, and em2 the Bridge Net adapter.
+a.	Take notice of the MAC addresses listed for the valid interfaces (em0, em1, and em2).<br>
+_Note: These steps will assume em0 is associated with the Public LAN Adapter, em1 the IT LAN Adapter, and em2 the Bridge Net adapter._<br>
 b.	Type ‘n’ and press ‘Enter’ to disable VLAN configuration.
 c.	Type ‘em0’ and press ‘Enter’ when prompted for the WAN interface name.
 d.	Type ‘em1’ and press ‘Enter’ when prompted for the LAN interface name.
@@ -369,8 +366,8 @@ a.	Type ‘1’ and press ‘Enter’ to set the WAN interface addressing.
 b.	Type ‘n’ and press ‘Enter’ to decline IPv4 DHCP configuration.
 c.	Input the static IPv4 address 192.168.50.10 and press ‘Enter’.
 d.	Type ‘24’ for the subnet bit count and press ‘Enter’.
-e.	Set the Default Gateway address to 192.168.50.1 and press ‘Enter’.
-Note: VMware Virtual Network Editor steps must be completed for this Gateway address to be valid.
+e.	Set the Default Gateway address to 192.168.50.1 and press ‘Enter’.<br>
+_Note: VMware Virtual Network Editor steps must be completed for this Gateway address to be valid._<br>
 f.	Type ‘n’ and press ‘Enter’ to decline IPv6 DHCP configuration.
 g.	Leave the field blank and press ‘Enter’ to skip IPv6 addressing.
 h.	Type ‘n’ and press ‘Enter’ to decline reverting to HTTP for the web configurator. [wait]
@@ -394,14 +391,13 @@ f.	Type ‘n’ and press ‘Enter’ to disable the DHCP server on the interfac
 g.	Type ‘n’ and press ‘Enter’ to decline reverting to HTTP for the web configurator. [wait]
 h.	Press ‘Enter’ to continue when prompted.
 5.	Once addressing is set, your display should look similar to the one below. 
-Section 4: Configuring the Firewall
-Note: The following steps assume VMware Virtual Networks are configured.
-CONFIGURING THE SETUP WIZARD
+## Section 4: Configuring the Firewall
+_Note: The following steps assume VMware Virtual Networks are configured._<br>
+### CONFIGURING THE SETUP WIZARD
 1.	Start a virtual machine that resides on the same subnet as the LAN interface of the pfSense firewall and open a web browser to the interface address assigned (e.g., https://10.10.10.2).
 2.	Accept the security risk and continue to the webpage if prompted.
 3.	Enter the default username (‘admin’) and password (‘pfsense’) to login to the firewall.
 4.	You should be presented with a screen that looks similar to the one below.
- 
 5.	Click ‘Next’ to get started.
 6.	Click ‘Next again.
 7.	Make the following changes on the General Information screen:
@@ -411,19 +407,19 @@ c.	Set the Primary DNS Server to 192.168.50.1.
 d.	Keep the Override DNS setting enabled.
 8.	Click ‘Next’.
 9.	Change the time zone to ‘Canada/Pacific’ and click ‘Next’.
-10.	On the Configure WAN Interface page DISABLE “Block RFC1918 Private Networks” and click ‘Next’.
-Note: This is required as our WAN interface resides on a private network subnet.
+10.	On the Configure WAN Interface page DISABLE “Block RFC1918 Private Networks” and click ‘Next’.<br>
+_Note: This is required as our WAN interface resides on a private network subnet._<br>
 11.	Click ‘Next’ to accept the LAN interface addressing.
 12.	Change the Admin Password to something else if you wish or enter ‘pfsense’ in both boxes to retain the default. Click ‘Next’.
 13.	Click ‘Reload’ to confirm the changes.
 14.	Click the pfSense logo on the top left of the page to be taken to the Dashboard.
-FIXING DNS RESOLUTIONS
+### FIXING DNS RESOLUTIONS
 1.	From the Services menu along the top of the page navigate to DNS Resolver, and in the General Settings area of the page, uncheck the ‘Enable DNS resolver’ box. Scroll down to the bottom of the page and click the blue ‘Save’ button, followed by the green ‘Apply Changes’ button at the top of the page (this will appear after saving).
 2.	Next, go to the Services  DNS Forwarder page and enable the DNS forwarder. Also tick the following boxes in the DNS Query Forwarding section:
 a.	Query DNS servers sequentially.
 b.	Do not forward private reverse lookups.
 3.	Scroll down to the bottom of the page and click the ‘Save’ button, followed by the ‘Apply Changes’ button as done in the previous section.
-NAMING THE INTERFACES
+### NAMING THE INTERFACES
 1.	Go to Interfaces  LAN.
 2.	Change the Description to ‘IT’, scroll to the bottom of the page and click ‘Save’.
 3.	If you get an error message about The Router Advertisements Server being active on the interface, do the following:
@@ -435,18 +431,20 @@ e.	Click the ‘Save’ button at the bottom of the page.
 f.	Go back to Interfaces  LAN (or IT if it renamed) and change the IPv6 Configuration Type back to ‘None’.
 g.	Now set the Description to ‘IT’ (if it is still showing as LAN) and click ‘Save’ and then ‘Apply Changes’.
 4.	Use the same procedure to set the OPT1 interface description to ‘BRIDGE’.
-CREATING ALIASES
+### CREATING ALIASES
 1.	Navigate to Firewall  Aliases.
 2.	Under the IP section of the page, click ‘Add’.
 3.	Use the following table to add IP Aliases and when done click ‘Apply Changes’.
-Name	Description	Type	Network/Host
-Bridge_Network	Connects GW-FW to IDMZ-FW	Network	10.11.11.0/29
-DomainController	Domain Controller	Host	10.10.20.252
-Honeypot	Honeypot	Host	10.10.20.25
-IDMZ_Network	IDMZ LAN	Network	10.10.20.0/24
-IT_Network	Enterprise Network LAN	Network	10.10.10.0/24
-OT_Network	Industrial Zone LAN	Network	172.16.0.0/24
-SecurityOnion	Security Onion	Host	10.10.20.253
+
+| Name | Description | Type | Network/Host |
+| Bridge_Network | Connects GW-FW to IDMZ-FW | Network | 10.11.11.0/29 |
+| DomainController | Domain Controller | Host | 10.10.20.252 |
+| Honeypot | Honeypot | Host | 10.10.20.25 |
+| IDMZ_Network | IDMZ LAN | Network | 10.10.20.0/24 |
+| IT_Network | Enterprise Network LAN | Network | 10.10.10.0/24 |
+| OT_Network | Industrial Zone LAN | Network | 172.16.0.0/24 |
+| SecurityOnion  | Security Onion | Host | 10.10.20.253 |
+
 4.	Under the Ports section of the page, click ‘Import’.
 5.	Use the following table to add Port Aliases and when done click ‘Apply Changes’.
 Alias Name	Description	Aliases to Import
