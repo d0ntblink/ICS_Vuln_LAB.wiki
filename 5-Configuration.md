@@ -70,25 +70,28 @@ _Table 4 Improved Network Addressing Scheme_
 | Eng-Wkstn (Win 7) | IEUser | Passw0rd! |
 
 # NETWORK PREPARATION (ORIGINAL AND IMPROVED)
-VMWARE VIRTUAL NETWORK SETUP
+
+## VMWARE VIRTUAL NETWORK SETUP
 1.	In VMware, choose ‘Edit’ -> ‘Virtual Network Editor…’.
 2.	Click ‘Change Settings’ near the bottom right corner of the new window and approve the admin prompt.
-‘Public’ Network Setup
+
+## ‘Public’ Network Setup
 1.	Click ‘Add Network…’ and select an unused network option (e.g., VMnet10) and click ‘OK’.
 2.	Select the newly created network in the list and choose ‘Rename Network…’.
 3.	Name the network ‘Public’ and click ‘OK’.
 4.	Ensure ‘Connect a host virtual adapter to this network’ is enabled.
 5.	Leave ‘Use local DHCP service to distribute IP addresses to VMs’ enabled.
 6.	Change the Subnet IP to 192.168.50.0 and the Subnet mask to 255.255.255.0.
-7.	Select the radial next to ‘NAT (shared host’s IP address with VMs)’.
-Note: If another network is already set up as NAT, VMware may prompt that only one NAT network may exist at a time. Change the other network to ‘Bridged’ or ‘Host-only’ to continue.
+7.	Select the radial next to ‘NAT (shared host’s IP address with VMs)’.<br>
+_Note: If another network is already set up as NAT, VMware may prompt that only one NAT network may exist at a time. Change the other network to ‘Bridged’ or ‘Host-only’ to continue_.<br>
 8.	Click ‘NAT Settings…’ to bring up the NAT Settings dialog box.
 9.	Set the ‘Gateway IP’ to 192.168.50.1.
 10.	Ensure ‘Enable IPv6’ is not checked.
 11.	Click ‘DNS Settings…’ to bring up the Domain Name Server (DNS) dialog box.
 12.	Uncheck the ‘Auto-detect available DNS servers’ box.
 13.	Set the Preferred DNS server to 1.1.1.1 and the Alternate DNS server 1 to 1.0.0.1 and click ‘OK’.
-‘IT Net’ Network Setup
+
+## ‘IT Net’ Network Setup
 1.	Click ‘Add Network…’ and select an unused network option (e.g., VMnet11) and click ‘OK’.
 2.	Select the newly created network in the list and choose ‘Rename Network…’.
 3.	Name the network ‘IT Net’ and click ‘OK’.
@@ -96,7 +99,8 @@ Note: If another network is already set up as NAT, VMware may prompt that only o
 5.	Deselect ‘Use local DHCP service to distribute IP addresses to VMs’.
 6.	Change the Subnet IP to 10.10.10.0 and the Subnet mask to 255.255.255.0.
 7.	Select the radial next to ‘Host-only (connect VMs internally in a private network)’.
-‘OT Net’ Network Setup
+
+## ‘OT Net’ Network Setup
 1.	Click ‘Add Network…’ and select an unused network option (e.g., VMnet12) and click ‘OK’.
 2.	Select the newly created network in the list and choose ‘Rename Network…’.
 3.	Name the network ‘OT Net’ and click ‘OK’.
@@ -104,20 +108,19 @@ Note: If another network is already set up as NAT, VMware may prompt that only o
 5.	Deselect ‘Use local DHCP service to distribute IP addresses to VMs’.
 6.	Change the Subnet IP to 172.16.0.0 and the Subnet mask to 255.255.255.0.
 7.	Select the radial next to ‘Host-only (connect VMs internally in a private network)’.
-‘Bridge Net’ Network Setup
-Note: This network is not technically required for the ‘Original’ setup, but it is recommended to set it up now.
+
+## ‘Bridge Net’ Network Setup
+_Note: This network is not technically required for the ‘Original’ setup, but it is recommended to set it up now._<br>
 1.	Click ‘Add Network…’ and select an unused network option (e.g., VMnet13) and click ‘OK’.
 2.	Select the newly created network in the list and choose ‘Rename Network…’.
 3.	Name the network ‘Bridge Net’ and click ‘OK’.
 4.	Ensure ‘Connect a host virtual adapter to this network’ is disabled.
 5.	Deselect ‘Use local DHCP service to distribute IP addresses to VMs’.
 6.	Change the Subnet IP to 10.11.11.0 and the Subnet mask to 255.255.255.248.
-7.	Select the radial next to ‘Host-only (connect VMs internally in a private network)’.
+7.	Select the radial next to ‘Host-only (connect VMs internally in a private network)’.<br>
 Screenshot of Correctly Configured VMnets (Public, IT Net, OT Net, Bridge Net)
- 
- 
-KALI-LINUX (ATTACKER MACHINE)
-Section 1: Installing Kali
+# KALI-LINUX (ATTACKER MACHINE)
+## Section 1: Installing Kali
 Reference: Original Network Config Tables or Improved Network Config Tables (both are the same).
 1.	Unzip the kali-linux-2021.1-vmware-amd64.7z file and copy the extracted folder to where you would like to store the virtual machine.
 2.	In VMware, click File > Scan for Virtual Machines…
@@ -129,23 +132,23 @@ Reference: Original Network Config Tables or Improved Network Config Tables (bot
 8.	Change the power settings so the machine does not go to sleep or turn off the display automatically.
 9.	Change the time zone to PST.
 10.	Set static IP addressing for the system.
-Section 2: Installing Tools
-MODBUS-CLI
+## Section 2: Installing Tools
+### MODBUS-CLI
 1.	sudo apt update
 2.	sudo gem install modbus-cli
-SCAPY
+### SCAPY
 1.	sudo apt install python3-pip
 2.	sudo pip3 install --pre scapy[basic]
-SMOD
+### SMOD
 1.	cd
 2.	git clone https://github.com/trouat/smod
-Section 3: Finishing Up
+### Section 3: Finishing Up
 1.	Shutdown machine.
 2.	Take a snapshot of the current state.
  
-MODBUS-SERVER (KUBUNTU)
+# MODBUS-SERVER (KUBUNTU)
 Reference: Original Network Config Tables or Improved Network Config Tables (Default Gateway and DNS server varies).
-Section 1: Installing Kubuntu
+## Section 1: Installing Kubuntu
 1.	Open the New Virtual Machine Wizard in VMware and select the kubuntu-20.04.2.0-desktop-amd64.iso image file.
 2.	VMware should detect the image as based on Ubuntu 64-bit 20.04.2.0 and offer ‘Easy Install’.
 3.	Set the Personalize Linux options to the following:
@@ -155,25 +158,24 @@ c.	Password: modbus
 d.	Confirm: modbus
 4.	On the next screen, set the virtual machine name to ‘Modbus-Server’.
 5.	Leave the default HDD space at 20.0 GB.
-6.	Customize the hardware.
-Note: For now, connect a NAT network adapter for the install process so VMware is able to connect to the internet and automate the process. We will also need this to install the Python Modbus server in Section 3 below. Once finished setting up the Modbus server, change the NIC to match the network being set up (Original or Improved).
+6.	Customize the hardware.<br>
+_Note: For now, connect a NAT network adapter for the install process so VMware is able to connect to the internet and automate the process. We will also need this to install the Python Modbus server in Section 3 below. Once finished setting up the Modbus server, change the NIC to match the network being set up (Original or Improved)._<br>
 7.	Finish the setup wizard and boot the machine to let VMware take care of the install. [wait]
 8.	If you have issues with the automated installer, delete the machine and repeat steps 1 – 6. Before booting this time, remove the 2 drives VMware adds to facilitate the auto-install process.
-Section 2: Configuring Settings
+## Section 2: Configuring Settings
 1.	Change power options so the machine does not go to sleep or shut off the display automatically.
 2.	Ensure time and time zone settings are correct.
 3.	Set the system hostname to ‘modbus-server’ by running ‘sudo hostnamectl set-hostname modbus-server’ and then restarting the system.
-Section 3: Installing Python Modbus Server
+## Section 3: Installing Python Modbus Server
 1.	Open a terminal and run the following commands to update the package database and install pyModbus and its dependencies:
 a.	sudo apt update
 b.	sudo apt install python3-pip
 c.	sudo pip3 install pyModbus twisted cryptography bcrypt pyasn1
 2.	Create a file on the Desktop called ‘Modbus_server.py’ containing the following:
-Note: Double-check the formatting as copy-pasting from a Word doc / PDF can introduce issues. It may be a good idea to paste into Notepad first, and then copy-paste from there into the VM.
+_Note: Double-check the formatting as copy-pasting from a Word doc / PDF can introduce issues. It may be a good idea to paste into Notepad first, and then copy-paste from there into the VM._
+```
 #!/usr/bin/env python
-'''
 Asynchronous Modbus Server Built in Python using the pyModbus module
-'''
 # Import the libraries we need
 from pymodbus.server.asynchronous import StartTcpServer
 from pymodbus.device import ModbusDeviceIdentification
@@ -198,6 +200,7 @@ identity.MajorMinorRevision = '1.0'
 # Start the listening server
 print("Starting Modbus server...")
 StartTcpServer(context, identity=identity, address=("0.0.0.0", 502))
+```
 3.	Using a terminal, navigate to the desktop and run the file using Python3 to start the Modbus server:
 a.	cd /home/modbus/Desktop/
 b.	sudo python3 Modbus_server.py
