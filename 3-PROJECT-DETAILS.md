@@ -454,6 +454,7 @@ Now, all the logs generated in the conpot.log file are connected to Splunk and s
 ## 3.6.5	Alerting on the Honeypot Results<br>
 ### 3.6.5.1	Real-Time Alert Creation<br>
 We added three real-time alerts to main protocols and assigned the “conpot” index that we created in the prior step. Also, we assigned appropriate search fields to each protocol. For example, we assigned “HTTP GET request” to sort out HTTP alerts.<br>
+
 _Table 1 Alert Triggers_<br>
 
 | Protocol | Alert | Email - Severity | Triggered - Alert Severity | Search |
