@@ -33,7 +33,7 @@ _Table 3 Improved Network Machine Configurations_
 | Eng-Wkstn | MSEdge.Win10.VMware | 2 | 2 GB | 40 GB | OT Net 172.16.0.200/24 | - | - | - |
 | Modbus-Server | kubuntu-20.04.2.0-desktop-amd64 | 2 | 2 GB | 20 GB | OT Net172.16.0.101/24 | - | - | - |
 | Honeypot | kubuntu-20.04.2.0-desktop-amd64 | 2 | 2 GB | 20 GB | IDMZ10.10.20.25/24 | - | - | - |
-| Sec-Onion | securityonion-2.3.50.iso 8 | 12 GB | 150 GB | IDMZ 10.10.20.253/24 | IDMZ (no IP) | IT Net (no IP) | OT Net (no IP) |
+| Sec-Onion | securityonion-2.3.50.iso | 8 | 12 GB | 150 GB | IDMZ 10.10.20.253/24 | IDMZ (no IP) | IT Net (no IP) | OT Net (no IP) |
 
 _Table 4 Improved Network Addressing Scheme_
 
