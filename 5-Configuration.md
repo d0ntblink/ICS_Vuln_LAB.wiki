@@ -12,7 +12,7 @@ _Table 1 Original Network Machine Configurations_<br>
 
 _Table 2 Original Network Addressing Scheme_<br>
 
-**Addressing Scheme – Original**
+### Addressing Scheme – Original**
 | Virtual Network | Network Address | Subnet Mask | Default Gateway + DNS |
 | --------------- | --------------- | --------------- | --------------- |
 | Public | 192.168.50.0 | 255.255.255.0 | 192.168.50.1 |
@@ -37,7 +37,7 @@ _Table 3 Improved Network Machine Configurations_
 
 _Table 4 Improved Network Addressing Scheme_
 
-**Network Addressing Scheme – Improved**
+### Network Addressing Scheme – Improved
 | Virtual Network | Network Address | Subnet Mask | Default Gateway | DNS |
 | --------------- | --------------- | --------------- | --------------- | --------------- |
 | Public | 192.168.50.0 | 255.255.255.0 | 192.168.50.1 | 192.168.50.1 |
@@ -47,35 +47,30 @@ _Table 4 Improved Network Addressing Scheme_
 | OT Net | 172.16.0.0 | 255.255.255.0 | 172.16.0.2 | 10.10.20.252 |
 
  
-ACCOUNTS & LOGON
-Machine	Username	Password
-Kali-Linux	kali	kali
-GW-FW	admin	pfsense
-IDMZ-FW	admin	pfsense
-Win-Server (Local Account)	Administrator	ServerPassw0rd!
-Win-Server (Domain Account)	iacsadmin	Passw0rd!
-Sec-Onion	seconion	seconion
-Security Onion Dashboard	admin@iacsplant.com
-iacsplantadmin
-Honeypot	honeypot	honeypot
-Splunk Dashboard	honeypot	honeypot
-Main-Wkstn (Win 10)
-(Local Account)	IEUser	Passw0rd!
-Mon-Wkstn (Win 10)
-(Local Account)	IEUser	Passw0rd!
-Eng-Wkstn (Win 10)
-(Local Account)	IEUser	Passw0rd!
-Main-Wkstn (Win 10)
-(Domain Account)	mattmain	Passw0rd!
-Mon-Wkstn (Win 10)
-(Domain Account)	mariamon	Passw0rd!
-Eng-Wkstn (Win 10)
-(Domain Account)	edeng	Passw0rd!
-Modbus-Server	modbus	modbus
-Main-Wkstn (Win 7)	IEUser	Passw0rd!
-Eng-Wkstn (Win 7)	IEUser	Passw0rd!
+## ACCOUNTS & LOGON
+| Machine | Username | Password |
+| --------------- | --------------- | --------------- |
+| Kali-Linux | kali | kali |
+| GW-FW | admin | pfsense |
+| IDMZ-FW | admin | pfsense |
+| Win-Server (Local Account) | Administrator | ServerPassw0rd! |
+| Win-Server (Domain Account) | iacsadmin | Passw0rd! |
+| Sec-Onion | seconion | seconion |
+| Security Onion Dashboard | admin@iacsplant.com |
+| iacsplantadmin |
+| Honeypot | honeypot | honeypot |
+| Splunk Dashboard | honeypot | honeypot |
+| Main-Wkstn (Win 10) (Local Account) | IEUser | Passw0rd! |
+| Mon-Wkstn (Win 10) (Local Account) | IEUser | Passw0rd! |
+| Eng-Wkstn (Win 10) (Local Account) | IEUser | Passw0rd! |
+| Main-Wkstn (Win 10) (Domain Account) | mattmain | Passw0rd! |
+| Mon-Wkstn (Win 10) (Domain Account) | mariamon | Passw0rd! |
+| Eng-Wkstn (Win 10) (Domain Account) | edeng | Passw0rd! |
+| Modbus-Server | modbus | modbus |
+| Main-Wkstn (Win 7) | IEUser	Passw0rd! |
+| Eng-Wkstn (Win 7) | IEUser | Passw0rd! |
  
-NETWORK PREPARATION (ORIGINAL AND IMPROVED)
+# NETWORK PREPARATION (ORIGINAL AND IMPROVED)
 VMWARE VIRTUAL NETWORK SETUP
 1.	In VMware, choose ‘Edit’ -> ‘Virtual Network Editor…’.
 2.	Click ‘Change Settings’ near the bottom right corner of the new window and approve the admin prompt.
