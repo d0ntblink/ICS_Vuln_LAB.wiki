@@ -34,8 +34,9 @@ _Table 3 Improved Network Machine Configurations_
 | Modbus-Server | kubuntu-20.04.2.0-desktop-amd64 | 2 | 2 GB | 20 GB | OT Net172.16.0.101/24 | - | - | - |
 | Honeypot | kubuntu-20.04.2.0-desktop-amd64 | 2 | 2 GB | 20 GB | IDMZ10.10.20.25/24 | - | - | - |
 | Sec-Onion | securityonion-2.3.50.iso 8 | 12 GB | 150 GB | IDMZ 10.10.20.253/24 | IDMZ (no IP) | IT Net (no IP) | OT Net (no IP) |
- 
+
 _Table 4 Improved Network Addressing Scheme_
+
 Network Addressing Scheme – Improved
 Virtual Network	Network Address	Subnet Mask	Default Gateway	DNS
 Public	192.168.50.0	255.255.255.0	192.168.50.1	192.168.50.1
