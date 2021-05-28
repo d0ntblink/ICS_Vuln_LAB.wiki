@@ -1,6 +1,6 @@
 # DOWNLOADS
 [Pre-configured VMware Exports is available only for the vulnerable design](https://1drv.ms/u/s!AkshCqP7Gif_ipAulZ8FkawSZ9Ka5Q?e=4wL2ba)
-## ORIGINAL NETWORK CONFIG TABLES
+## ORIGINAL NETWORK DOWNLOAD FILES
 [Kali-Linux](https://www.offensive-security.com/kali-linux-vm-vmware-virtualbox-image-download/)
 
 [GW-FW](https://www.pfsense.org/download/)
@@ -11,7 +11,7 @@
 
 [Modbus-Server](https://kubuntu.org/alternative-downloads)
 
-## IMPROVED NETWORK CONFIG TABLES
+## IMPROVED NETWORK DOWNLOAD FILES
 [Kali-Linux](https://www.offensive-security.com/kali-linux-vm-vmware-virtualbox-image-download/)
 
 [GW-FW](https://www.pfsense.org/download/)
