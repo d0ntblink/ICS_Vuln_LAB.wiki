@@ -455,11 +455,14 @@ Now, all the logs generated in the conpot.log file are connected to Splunk and s
 ### 3.6.5.1	Real-Time Alert Creation<br>
 We added three real-time alerts to main protocols and assigned the “conpot” index that we created in the prior step. Also, we assigned appropriate search fields to each protocol. For example, we assigned “HTTP GET request” to sort out HTTP alerts.<br>
 _Table 1 Alert Triggers_<br>
+
 | Protocol | Alert | Email - Severity | Triggered - Alert Severity | Search |
+| --------------- | --------------- | --------------- | --------------- | --------------- |
 | Modbus | Conpot Modbus Traffic | Highest | Critical | Index=“conpot” “Modbus traffic from” |
 | HTTP | Conpot HTTP GET Request | High | High | Index=“conpot” “HTTP GET request” |
 | SNMP | Conpot SNMP Session | Normal | Normal | Index=“conpot” “SNMP session from” |
 | FTP | Conpot FTP traffic | Low | Low | Index=“conpot” “FTP” |
+
 When an unauthorized access alert is triggered, administrators should see it immediately to prevent malicious attacks. We added an email feature to send the details of the attack to the administrator. Also, we added a feature to list triggered alerts and assigned severity to each alert. The severity of Modbus is set to critical because it is unlikely that a system would randomly generate the Modbus service.<br>
 3.6.5.2	Splunk Simulation<br>
 As a test, we set an alert for the FTP protocol and ran Nmap. In Splunk, FTP alerts are triggered and sorted out in the Triggered Alerts list.<br>
