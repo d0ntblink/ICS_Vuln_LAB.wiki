@@ -1,3 +1,22 @@
+# DOWNLOADS
+[Preconfigured VMware Exports for the vulnrable design](https://1drv.ms/u/s!AkshCqP7Gif_ipAulZ8FkawSZ9Ka5Q?e=4wL2ba)
+## ORIGINAL NETWORK CONFIG TABLES
+[Kali-Linux](https://www.offensive-security.com/kali-linux-vm-vmware-virtualbox-image-download/)
+[GW-FW](https://www.pfsense.org/download/)
+[Main-Wkstn](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+[Eng-Wkstn](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+[Modbus-Server](https://kubuntu.org/alternative-downloads)
+## IMPROVED NETWORK CONFIG TABLES
+[Kali-Linux](https://www.offensive-security.com/kali-linux-vm-vmware-virtualbox-image-download/)
+[GW-FW](https://www.pfsense.org/download/)
+[IDMZ-FW](https://www.pfsense.org/download/)
+[Win-Server](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2019)
+[Main-Wkstn](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+[Eng-Wkstn](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+[Mon-Wkstn](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+[Modbus-Server](https://kubuntu.org/alternative-downloads)
+[HoneyPot](https://kubuntu.org/alternative-downloads)
+[SecurityOnion](https://github.com/Security-Onion-Solutions/securityonion/blob/master/VERIFY_ISO.md)
 # CONFIG TABLES
 ## ORIGINAL NETWORK CONFIG TABLES
 _Table 1 Original Network Machine Configurations_<br>
