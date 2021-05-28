@@ -437,6 +437,7 @@ g.	Now set the Description to ‘IT’ (if it is still showing as LAN) and click
 3.	Use the following table to add IP Aliases and when done click ‘Apply Changes’.
 
 | Name | Description | Type | Network/Host |
+| --------- | ------------------  | --------- | ------------ |
 | Bridge_Network | Connects GW-FW to IDMZ-FW | Network | 10.11.11.0/29 |
 | DomainController | Domain Controller | Host | 10.10.20.252 |
 | Honeypot | Honeypot | Host | 10.10.20.25 |
