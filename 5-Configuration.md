@@ -56,8 +56,7 @@ _Table 4 Improved Network Addressing Scheme_
 | Win-Server (Local Account) | Administrator | ServerPassw0rd! |
 | Win-Server (Domain Account) | iacsadmin | Passw0rd! |
 | Sec-Onion | seconion | seconion |
-| Security Onion Dashboard | admin@iacsplant.com |
-| iacsplantadmin |
+| Security Onion Dashboard | admin@iacsplant.com | iacsplantadmin |
 | Honeypot | honeypot | honeypot |
 | Splunk Dashboard | honeypot | honeypot |
 | Main-Wkstn (Win 10) (Local Account) | IEUser | Passw0rd! |
@@ -69,7 +68,7 @@ _Table 4 Improved Network Addressing Scheme_
 | Modbus-Server | modbus | modbus |
 | Main-Wkstn (Win 7) | IEUser	Passw0rd! |
 | Eng-Wkstn (Win 7) | IEUser | Passw0rd! |
- 
+
 # NETWORK PREPARATION (ORIGINAL AND IMPROVED)
 VMWARE VIRTUAL NETWORK SETUP
 1.	In VMware, choose ‘Edit’ -> ‘Virtual Network Editor…’.
