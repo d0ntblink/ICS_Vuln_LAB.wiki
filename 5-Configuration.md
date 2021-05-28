@@ -1,4 +1,4 @@
-CONFIG TABLES
+# CONFIG TABLES
 ORIGINAL NETWORK CONFIG TABLES
 Table 1 Original Network Machine Configurations
 Machine	Image	CPUs	RAM	HDD	NIC 1	NIC 2
