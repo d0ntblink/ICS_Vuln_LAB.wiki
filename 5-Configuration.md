@@ -20,61 +20,22 @@ _Table 2 Original Network Addressing Scheme_<br>
 | OT Net | 172.16.0.0 | 255.255.255.0 | - |
 
 ## IMPROVED NETWORK CONFIG TABLES
-Table 3 Improved Network Machine Configurations
-Machine	Image	CPUs	RAM	HDD	NIC 1	NIC 2	NIC 3	NIC 4
-Kali-Linux	kali-linux-2021.1-vmware-amd64
-4	2 GB	80 GB	Public
-192.168.50.50
-/24	-	-	-
-GW-FW	pfSense-CE-2.5.1-RELEASE-amd64
-2	512 MB	20 GB	Public
-192.168.50.10
-/24	IT Net
-10.10.10.2
-/24	Bridge Net
-10.11.11.2
-/29	-
-IDMZ-FW	pfSense-CE-2.5.1-RELEASE-amd64
-2	512 MB	20 GB	Bridge Net
-10.11.11.3
-/29	IDMZ
-10.10.20.2
-/24	OT Net
-172.16.0.2
-/24	-
-Win-Server	17763.737.190906-2324.rs5_release_svc_refresh_SERVER_EVAL_x64FRE_en-us_1
-2	2 GB	60 GB	IDMZ
-10.10.20.252
-/24	-	-	-
-Main-Wkstn	MSEdge.Win10.VMware
-2	2 GB	40 GB	IT Net
-10.10.10.200
-/24	-	-	-
-Mon-Wkstn	MSEdge.Win10.VMware
-2	2 GB	40 GB	IDMZ
-10.10.20.200
-/24	-	-	-
-Eng-Wkstn	MSEdge.Win10.VMware
-2	2 GB	40 GB	OT Net
-172.16.0.200
-/24	-	-	-
-Modbus-Server	kubuntu-20.04.2.0-desktop-amd64
-2	2 GB	20 GB	OT Net
-172.16.0.101
-/24	-	-	-
-Honeypot	kubuntu-20.04.2.0-desktop-amd64
-2	2 GB	20 GB	IDMZ
-10.10.20.25
-/24	-	-	-
-Sec-Onion	securityonion-2.3.50.iso
-8	12 GB	150 GB	IDMZ
-10.10.20.253
-/24	IDMZ
-(no IP)	IT Net
-(no IP)	OT Net
-(no IP)
+_Table 3 Improved Network Machine Configurations_
+
+| Machine | Image | CPUs | RAM | HDD | NIC 1 | NIC 2 | NIC 3 | NIC 4 |
+| --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- |
+| Kali-Linux | kali-linux-2021.1-vmware-amd64 | 4 | 2 GB | 80 GB | Public192.168.50.50/24 | - | - | - |
+| GW-FW	pfSense-CE-2.5.1-RELEASE-amd64 | 2 | 512 MB | 20 GB | Public192.168.50.10/24 | IT Net10.10.10.2/24 | Bridge Net10.11.11.2/29 |
+| IDMZ-FW | pfSense-CE-2.5.1-RELEASE-amd64 | 2 | 512 MB | 20 GB | Bridge Net10.11.11.3/29 | IDMZ 10.10.20.2/24 | OT Net 172.16.0.2/24 | -  |
+| Win-Server | 17763.737.190906-2324.rs5_release_svc_refresh_SERVER_EVAL_x64FRE_en-us_1 | 2 | 2 GB | 60 GB | IDMZ10.10.20.252/24 | - |
+| Main-Wkstn | MSEdge.Win10.VMware | 2 | 2 GB | 40 GB | IT Net 10.10.10.200/24 | - | - | - |
+| Mon-Wkstn | MSEdge.Win10.VMware | 2 | 2 GB | 40 GB | IDMZ 10.10.20.200/24 | - | - | - |
+| Eng-Wkstn | MSEdge.Win10.VMware | 2 | 2 GB | 40 GB | OT Net 172.16.0.200/24 | - | - | - |
+| Modbus-Server | kubuntu-20.04.2.0-desktop-amd64 | 2 | 2 GB | 20 GB | OT Net172.16.0.101/24 | - | - | - |
+| Honeypot | kubuntu-20.04.2.0-desktop-amd64 | 2 | 2 GB | 20 GB | IDMZ10.10.20.25/24 | - | - | - |
+| Sec-Onion | securityonion-2.3.50.iso 8 | 12 GB | 150 GB | IDMZ 10.10.20.253/24 | IDMZ (no IP) | IT Net (no IP) | OT Net (no IP) |
  
-Table 4 Improved Network Addressing Scheme
+_Table 4 Improved Network Addressing Scheme_
 Network Addressing Scheme – Improved
 Virtual Network	Network Address	Subnet Mask	Default Gateway	DNS
 Public	192.168.50.0	255.255.255.0	192.168.50.1	192.168.50.1
