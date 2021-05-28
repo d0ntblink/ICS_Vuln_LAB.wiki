@@ -452,12 +452,8 @@ g.	Now set the Description to ‘IT’ (if it is still showing as LAN) and click
 | Alias Name | Description | Aliases to Import |
 | --------- | ------------------ | ------------------ |
 | ADDS_Ports | Microsoft Server 2019 Domain Access Ports | 53 dns, 88 kerberos-sec, 135 msrpc, 139 netbios-ssn, 389 ldap, 445 microsoft-ds and smb, 464 kpasswd5, 593 http-rpc-epmap, 636 ldapssl, 3268 globalcatLDAP, 3269 globalcaLDAPss, 5357 wsdapi, 5985 wsman, 9389 adws, 49152:65535 dynamic port range |
-| SecOnion_Ports |Security Onion Wazuh and Osquery Ports | 1514 Wazuh Agent (TCP/UDP)
-1515 Wazuh Registration Service TCP
-55000 Wazuh API (TCP)
-8090 Osquery Endpoint (TCP) |
-| Web_Ports | HTTP and HTTPS Ports | 80 HTTP
-443 HTTPS |
+| SecOnion_Ports |Security Onion Wazuh and Osquery Ports | 1514 Wazuh Agent (TCP/UDP), 1515 Wazuh Registration Service TCP, 55000 Wazuh API (TCP), 8090 Osquery Endpoint (TCP) |
+| Web_Ports | HTTP and HTTPS Ports | 80 HTTP, 443 HTTPS |
  
 ADDING THE IDMZ GATEWAY
 1.	Navigate to System  Advanced  Networking and check the ‘Prefer IPv4 over IPv6’ box.
