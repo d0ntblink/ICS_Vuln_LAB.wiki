@@ -885,10 +885,8 @@ _Note: If there is an error that ‘stix distribution is not found’, you need 
 i.	pip3 install sphinx-rtd-theme
 4.	Start Conpot:
 a.	conpot -f --template default<br>
-
 _Note: default is the template which contains HTTP, MODBUS, S7COMM, and SNMP. There are other templates available such as “proxy” which demonstrates the proxy feature._<br>
 _Note: if there is a Permission error that Conpot cannot reach conpot.log file, use chmod command to modify file permission._<br>
-
 i.	sudo chmod -R a+rw /usr/local/lib/python3.8
 Section 4: Creating a Start Script
 1.	Create a new file called startconpot.sh in the home directory and open it for editing:
