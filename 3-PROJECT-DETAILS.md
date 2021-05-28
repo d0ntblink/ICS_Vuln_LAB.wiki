@@ -486,8 +486,8 @@ Some of the other benefits of using the Conpot honeypot were that it was not dem
 # 3.9	FINAL NETWORK ASSESSMENT<br>
 Based on ISA/IEC 62443, the next logical section is to repeat the past steps for the new design to ensure all the vulnerabilities found are remedied or mitigated. But due to the shortage of time and the size of this project, this never happened. Either way, we can explain what our typical workflow would have been and what the plan is moving forward.<br>
 ## 3.9.1	Final Assessment Workflow<br>
- 
-Figure 39 Final Assessment Workflow Diagram<br>
+![Final Assessment Workflow Diagram](https://github.com/d0ntblink/ICS_Vuln_LAB/blob/master/Pictures/post_assessment.png)<br>
+_Figure 39 Final Assessment Workflow Diagram_<br>
 The workflow starts right after designing the new network and implementing it. Its main purpose is to measure the effectiveness of the implemented security controls and compare them to the tolerable risk for their specific zones or conduits.<br>
 ### 3.9.1.1	Residual Risk<br>
 Residual risk includes vulnerabilities that remain even after all planned risk remediation and efforts are implemented. Even with an astute vulnerability sanitation program, there will always be small relics of risks that remain.<br>
