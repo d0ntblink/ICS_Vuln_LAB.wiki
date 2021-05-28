@@ -437,7 +437,7 @@ g.	Now set the Description to ‘IT’ (if it is still showing as LAN) and click
 3.	Use the following table to add IP Aliases and when done click ‘Apply Changes’.
 
 | Name | Description | Type | Network/Host |
-| --------- | ------------------  | --------- | ------------ |
+| --------- | ------------------ | --------- | ------------ |
 | Bridge_Network | Connects GW-FW to IDMZ-FW | Network | 10.11.11.0/29 |
 | DomainController | Domain Controller | Host | 10.10.20.252 |
 | Honeypot | Honeypot | Host | 10.10.20.25 |
@@ -448,8 +448,11 @@ g.	Now set the Description to ‘IT’ (if it is still showing as LAN) and click
 
 4.	Under the Ports section of the page, click ‘Import’.
 5.	Use the following table to add Port Aliases and when done click ‘Apply Changes’.
-Alias Name	Description	Aliases to Import
-ADDS_Ports	Microsoft Server 2019 Domain Access Ports	53 dns
+
+| Alias Name | Description | Aliases to Import |
+| --------- | ------------------ | ------------------ |
+| ADDS_Ports | Microsoft Server 2019 Domain Access Ports | 
+53 dns
 88 kerberos-sec
 135 msrpc
 139 netbios-ssn
@@ -463,13 +466,14 @@ ADDS_Ports	Microsoft Server 2019 Domain Access Ports	53 dns
 5357 wsdapi
 5985 wsman
 9389 adws
-49152:65535 dynamic port range
-SecOnion_Ports	Security Onion Wazuh and Osquery Ports	1514 Wazuh Agent (TCP/UDP)
+49152:65535 dynamic port range |
+| SecOnion_Ports |Security Onion Wazuh and Osquery Ports | 1514 Wazuh Agent (TCP/UDP)
 1515 Wazuh Registration Service TCP
 55000 Wazuh API (TCP)
-8090 Osquery Endpoint (TCP)
-Web_Ports	HTTP and HTTPS Ports	80 HTTP
-443 HTTPS
+8090 Osquery Endpoint (TCP) |
+| Web_Ports | HTTP and HTTPS Ports | 80 HTTP
+443 HTTPS |
+ 
 ADDING THE IDMZ GATEWAY
 1.	Navigate to System  Advanced  Networking and check the ‘Prefer IPv4 over IPv6’ box.
 2.	Scroll to the bottom of the page and click the ‘Save’ button.
